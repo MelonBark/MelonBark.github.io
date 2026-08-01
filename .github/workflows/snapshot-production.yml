@@ -1,0 +1,60 @@
+# Snapshot the current production Pages main tip for rollback.
+# Runs automatically when Deploy to Production creates/pushes tags locally,
+# and can also be run from the Actions UI for an ad-hoc snapshot.
+name: Snapshot production
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why this snapshot is being taken
+        required: false
+        default: manual
+  repository_dispatch:
+    types: [snapshot-production]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-pages-mutation
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production Pages
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag current main as known-good
+        env:
+          REASON: ${{ github.event.inputs.reason || github.event.action || 'automated' }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout main
+          git pull --ff-only origin main
+
+          TS="$(date -u +%Y%m%d-%H%M%S)"
+          MOVING="prod-last-known-good"
+          STAMPED="prod-${TS}"
+          SHA="$(git rev-parse HEAD)"
+
+          git tag -f -a "$MOVING" -m "Last known-good production (${REASON}) at ${SHA}"
+          git tag -a "$STAMPED" -m "Production snapshot ${TS} (${REASON}) at ${SHA}"
+
+          git push origin "refs/tags/${STAMPED}"
+          git push origin "refs/tags/${MOVING}" --force
+
+          echo "### Production snapshot created" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Moving tag: \`$MOVING\` → \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Point-in-time tag: \`$STAMPED\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Reason: ${REASON}" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Restore with **Rollback production** (default ref \`$MOVING\`) or ref \`$STAMPED\`." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,106 @@
+# Restore production GitHub Pages main from a snapshot tag or commit.
+# Preferred emergency path after a bad promote.
+name: Rollback production
+
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_ref:
+        description: Tag or commit to restore (default prod-last-known-good)
+        required: false
+        default: prod-last-known-good
+      confirm:
+        description: Type the word rollback to confirm
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-pages-mutation
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    if: ${{ inputs.confirm == 'rollback' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production Pages
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore site from snapshot
+        env:
+          SNAPSHOT_REF: ${{ inputs.snapshot_ref }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout main
+          git pull --ff-only origin main
+
+          REF="$SNAPSHOT_REF"
+          if ! git rev-parse --verify "$REF" >/dev/null 2>&1; then
+            git fetch origin "refs/tags/${REF}:refs/tags/${REF}" || true
+          fi
+          if ! git rev-parse --verify "$REF" >/dev/null 2>&1; then
+            echo "ERROR: snapshot ref not found: $REF"
+            echo "List tags with: git tag -l 'prod-*'"
+            exit 1
+          fi
+
+          TARGET_SHA="$(git rev-parse "$REF^{commit}")"
+          echo "Restoring tree from $REF ($TARGET_SHA)"
+
+          # Keep workflows and domain config from current main when snapshot is old
+          TMP="$(mktemp -d)"
+          if [ -d .github ]; then
+            cp -a .github "$TMP/.github"
+          fi
+          if [ -f CNAME ]; then
+            cp -a CNAME "$TMP/CNAME"
+          fi
+          if [ -f .gitignore ]; then
+            cp -a .gitignore "$TMP/.gitignore"
+          fi
+
+          # Replace tracked files with snapshot tree (does not remove untracked)
+          git rm -r --quiet . || true
+          git checkout "$TARGET_SHA" -- .
+
+          # Restore preserved ops files
+          if [ -d "$TMP/.github" ]; then
+            rm -rf .github
+            cp -a "$TMP/.github" .github
+          fi
+          if [ -f "$TMP/CNAME" ]; then
+            cp -a "$TMP/CNAME" CNAME
+          else
+            printf '%s' 'melonbark.com' > CNAME
+          fi
+          if [ -f "$TMP/.gitignore" ]; then
+            cp -a "$TMP/.gitignore" .gitignore
+          fi
+
+          # Ensure Pages serves _framework / _content
+          : > .nojekyll
+
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes; production already matches $REF (with preserved ops files)."
+            echo "### Rollback skipped (already current)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git commit -m "Emergency rollback: restore production from ${REF} (${TARGET_SHA})"
+          git push origin main
+
+          echo "### Production rolled back" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Restored from: \`$REF\` (\`$TARGET_SHA\`)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- CNAME preserved/ensured for melonbark.com" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`.github\` workflows preserved from pre-rollback main" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Verify https://melonbark.com/ (and clear service worker cache if needed)." >> "$GITHUB_STEP_SUMMARY"
