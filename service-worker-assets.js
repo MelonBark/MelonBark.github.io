@@ -1,12 +1,12 @@
 self.assetsManifest = {
-  "version": "mdY90V9V",
+  "version": "lg5Sx2Pv",
   "assets": [
     {
       "hash": "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
       "url": ".nojekyll"
     },
     {
-      "hash": "sha256-A0TfFO0qTbTaRbMqd8vkVnTl0N0aXG6cKvcj4InJR8c=",
+      "hash": "sha256-A/wuOz2mFCm1m7bGDObzBKJioBGqUJ2liAIssBgCI4M=",
       "url": "404.html"
     },
     {
@@ -374,7 +374,7 @@ self.assetsManifest = {
       "url": "icon-512.png"
     },
     {
-      "hash": "sha256-2U2sgMzY92g/rtixTKZgCgi+FcTod163YgPM6mfncME=",
+      "hash": "sha256-pIeAL+Qbfl2OpTwDcP60cD0oA0owEG0mbqQfc1dQ1dg=",
       "url": "index.html"
     },
     {
