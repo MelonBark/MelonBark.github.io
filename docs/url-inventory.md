@@ -244,13 +244,13 @@ Total paths: 297
 | `/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js` | repo-file, wayback |
 | `/cgi-bin/` | pretty-url, wayback |
 | `/cgi-bin/index.html` | repo-file |
-| `/consulting` | internal-link, pretty-url, sitemap |
-| `/consulting.html` | repo-file |
-| `/contact` | internal-link, pretty-url, sitemap |
-| `/contact.html` | repo-file |
+| `/consulting` | pretty-url, sitemap |
+| `/consulting.html` | footer-link, internal-link, nav-link, repo-file |
+| `/contact` | pretty-url, sitemap |
+| `/contact.html` | footer-link, internal-link, nav-link, repo-file |
 | `/cookie-policy/` | pretty-url |
-| `/cookie-policy/cookies` | internal-link, pretty-url, sitemap, wayback |
-| `/cookie-policy/cookies.html` | internal-link, repo-file, store-or-legacy |
+| `/cookie-policy/cookies` | pretty-url, sitemap, wayback |
+| `/cookie-policy/cookies.html` | footer-link, internal-link, repo-file, store-or-legacy |
 | `/cookie-policy/index.html` | repo-file |
 | `/counter` | pretty-url, store-or-legacy |
 | `/counter.html` | repo-file |
@@ -269,19 +269,19 @@ Total paths: 297
 | `/manifest.json` | internal-link, repo-file, wayback |
 | `/privacy-policy/` | pretty-url |
 | `/privacy-policy/index.html` | repo-file |
-| `/privacy-policy/privacy` | internal-link, pretty-url, sitemap, wayback |
-| `/privacy-policy/privacy.html` | internal-link, repo-file, sitemap, store-or-legacy, wayback |
+| `/privacy-policy/privacy` | pretty-url, sitemap, wayback |
+| `/privacy-policy/privacy.html` | footer-link, internal-link, repo-file, sitemap, store-or-legacy, wayback |
 | `/private/` | pretty-url, wayback |
 | `/private/index.html` | repo-file |
-| `/products/effimail` | internal-link, pretty-url, sitemap, wayback |
-| `/products/effimail.html` | repo-file, store-or-legacy |
+| `/products/effimail` | pretty-url, sitemap, wayback |
+| `/products/effimail.html` | footer-link, internal-link, repo-file, store-or-legacy |
 | `/products/site.webmanifest` | repo-file, wayback |
-| `/products/space-stream` | internal-link, pretty-url, sitemap |
-| `/products/space-stream.html` | repo-file |
-| `/products/submail` | internal-link, pretty-url, sitemap, wayback |
-| `/products/submail.html` | repo-file, store-or-legacy |
-| `/products/truth-toggle` | internal-link, pretty-url, sitemap |
-| `/products/truth-toggle.html` | repo-file |
+| `/products/space-stream` | pretty-url, sitemap |
+| `/products/space-stream.html` | footer-link, internal-link, repo-file |
+| `/products/submail` | pretty-url, sitemap, wayback |
+| `/products/submail.html` | footer-link, internal-link, nav-link, repo-file, store-or-legacy |
+| `/products/truth-toggle` | pretty-url, sitemap |
+| `/products/truth-toggle.html` | footer-link, internal-link, repo-file |
 | `/robots.txt` | repo-file, wayback |
 | `/sample-data/weather.json` | internal-link, repo-file |
 | `/script/script.js` | repo-file, wayback |
@@ -296,8 +296,8 @@ Total paths: 297
 | `/temp/index.html` | repo-file |
 | `/terms-of-use/` | pretty-url |
 | `/terms-of-use/index.html` | repo-file |
-| `/terms-of-use/terms` | internal-link, pretty-url, sitemap, wayback |
-| `/terms-of-use/terms.html` | internal-link, repo-file, store-or-legacy |
-| `/web-design/galena-ohio` | internal-link, pretty-url, sitemap, wayback |
-| `/web-design/galena-ohio.html` | repo-file, store-or-legacy |
+| `/terms-of-use/terms` | pretty-url, sitemap, wayback |
+| `/terms-of-use/terms.html` | footer-link, internal-link, repo-file, store-or-legacy |
+| `/web-design/galena-ohio` | pretty-url, sitemap, wayback |
+| `/web-design/galena-ohio.html` | footer-link, internal-link, nav-link, repo-file, store-or-legacy |
 | `/~/Styles/MelonBark.css` | repo-file, wayback |
