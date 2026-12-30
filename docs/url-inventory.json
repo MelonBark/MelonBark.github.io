@@ -1442,6 +1442,12 @@
     ]
   },
   {
+    "path": "/assets/melon-mark.svg",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
     "path": "/assets/submail.svg",
     "sources": [
       "repo-file"
@@ -1597,24 +1603,6 @@
     ]
   },
   {
-    "path": "/home_melon_roll_mid.png",
-    "sources": [
-      "repo-file"
-    ]
-  },
-  {
-    "path": "/home_token_panels.png",
-    "sources": [
-      "repo-file"
-    ]
-  },
-  {
-    "path": "/home_tokens_hero.png",
-    "sources": [
-      "repo-file"
-    ]
-  },
-  {
     "path": "/icon-512.png",
     "sources": [
       "repo-file"
@@ -1704,15 +1692,12 @@
     "path": "/products/effimail",
     "sources": [
       "pretty-url",
-      "sitemap",
       "wayback"
     ]
   },
   {
     "path": "/products/effimail.html",
     "sources": [
-      "footer-link",
-      "internal-link",
       "repo-file",
       "store-or-legacy"
     ]
@@ -1769,6 +1754,7 @@
     "sources": [
       "footer-link",
       "internal-link",
+      "nav-link",
       "repo-file"
     ]
   },
