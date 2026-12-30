@@ -13,6 +13,10 @@ class PagesHandler(SimpleHTTPRequestHandler):
         parsed = urlparse(path)
         raw = unquote(parsed.path)
         rel = raw.lstrip("/")
+        # Wayback stored one path with backslashes. Staging cannot keep that
+        # filename, so resolve it to the real Galena page.
+        if "\\" in rel:
+            rel = rel.replace("\\", "/").lstrip("./")
         root = self.directory
         candidates = []
         if rel == "" or raw.endswith("/"):
