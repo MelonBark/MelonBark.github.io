@@ -9,15 +9,8 @@
     ]
   },
   {
-    "path": "/.\\web-design\\galena-ohio",
-    "sources": [
-      "pretty-url"
-    ]
-  },
-  {
     "path": "/.\\web-design\\galena-ohio.html",
     "sources": [
-      "repo-file",
       "wayback"
     ]
   },

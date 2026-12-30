@@ -1,12 +1,11 @@
 # melonbark.com URL inventory
 
-Total paths: 297
+Total paths: 296
 
 | Path | Sources |
 | --- | --- |
 | `/` | internal-link, pretty-url, sitemap, wayback |
-| `/.\web-design\galena-ohio` | pretty-url |
-| `/.\web-design\galena-ohio.html` | repo-file, wayback |
+| `/.\web-design\galena-ohio.html` | wayback |
 | `/.gitignore` | repo-file |
 | `/.nojekyll` | repo-file |
 | `/.well-known/ai-plugin.json` | repo-file, wayback |
