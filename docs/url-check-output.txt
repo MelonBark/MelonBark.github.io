@@ -1,6 +1,5 @@
-Checking 299 paths against http://127.0.0.1:4173
+Checking 298 paths against http://127.0.0.1:4173
 OK   200 /
-OK   200 /.\web-design\galena-ohio
 OK   200 /.\web-design\galena-ohio.html
 OK   200 /.gitignore
 OK   200 /.nojekyll
@@ -310,4 +309,4 @@ OK   200 /products/truth-toggle.html
 OK   200 /terms-of-use/terms.html
 OK   200 /web-design/galena-ohio.html
 
-All 299 paths and 9 nav and footer links returned HTTP 200.
+All 298 paths and 9 nav and footer links returned HTTP 200.
