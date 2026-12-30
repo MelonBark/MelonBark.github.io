@@ -1,6 +1,6 @@
 # melonbark.com URL inventory
 
-Total paths: 296
+Total paths: 297
 
 | Path | Sources |
 | --- | --- |
@@ -232,6 +232,7 @@ Total paths: 296
 | `/assets/card_images/WebApp-Design-Card4.jfif` | repo-file |
 | `/assets/card_images/pexels-fauxels-3183197.jpg` | repo-file |
 | `/assets/card_images/pexels-negativespace-34140.jpg` | repo-file |
+| `/assets/css/melonbark-tokens.css` | internal-link, repo-file |
 | `/assets/css/site.css` | internal-link, repo-file |
 | `/assets/favicon-16x16.png` | repo-file, wayback |
 | `/assets/favicon-32x32.png` | repo-file, wayback |

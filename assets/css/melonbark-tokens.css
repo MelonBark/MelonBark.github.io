@@ -1,0 +1,83 @@
+/* Melon Bark design tokens v1.1 */
+:root {
+  --mb-black: #000000;
+  --mb-white: #FFFFFF;
+  --mb-bg: #FFFFFF;
+  --mb-surface: #F2F2F2;
+  --mb-surface-2: #E6E6E6;
+  --mb-border: #D6D6D6;
+  --mb-glass-bg: rgba(255, 255, 255, 0.72);
+  --mb-glass-border: rgba(255, 255, 255, 0.88);
+  --mb-glass-blur: 16px;
+  --mb-text: #000000;
+  --mb-muted: #595959;
+  --mb-primary: #8DC63F;
+  --mb-primary-alt: #7DB82A;
+  --mb-secondary: #4DB8B8;
+  --mb-taupe: #8C7D70;
+  --mb-primary-strong: #527D20;
+  --mb-secondary-strong: #287777;
+  --mb-taupe-strong: #6F6257;
+  --mb-link: #216969;
+  --mb-primary-text: #3F6B12;
+  --mb-primary-tint: #EEF6E2;
+  --mb-secondary-tint: #E5F4F4;
+  --mb-taupe-tint: #F1EEEC;
+  --mb-success: #3F6B12;
+  --mb-warning: #6F6257;
+  --mb-error: #B3261E;
+  --mb-info: #216969;
+  --mb-active-glow: 0 0 0 3px rgba(141, 198, 63, 0.35);
+  --mb-focus: 2px solid #000000;
+  --mb-font: "Segoe UI Variable", "Segoe UI Variable Text", "Segoe UI", "Selawik", "Inter", sans-serif;
+  --mb-tracking-title: 0.08em;
+  --mb-tracking-label: 0.12em;
+  --mb-content-max: 1200px;
+  --mb-grid-gutter: 24px;
+  --mb-radius-control: 2px;
+  --mb-radius-card: 4px;
+  --mb-radius-panel: 8px;
+  --mb-duration-fast: 160ms;
+  --mb-duration: 240ms;
+  --mb-duration-slow: 400ms;
+  --mb-ease: cubic-bezier(0.2, 0, 0, 1);
+  --mb-slide-distance: 24px;
+  --mb-space-1: 4px;
+  --mb-space-2: 8px;
+  --mb-space-3: 16px;
+  --mb-space-4: 24px;
+  --mb-space-5: 32px;
+  --mb-space-6: 48px;
+  --mb-space-7: 64px;
+  --mb-space-8: 96px;
+  --mb-step--1: 12.8px;
+  --mb-step-0: 16px;
+  --mb-step-1: 20px;
+  --mb-step-2: 25px;
+  --mb-step-3: 31.25px;
+  --mb-step-4: 39.06px;
+  --mb-step-5: 48.83px;
+  --mb-step-6: 61.04px;
+  --mb-logo: #000000;
+  --mb-logo-inverse: #FFFFFF;
+  --mb-max: var(--mb-content-max);
+  --mb-header: 64px;
+}
+
+.mb-glass {
+  background: var(--mb-glass-bg);
+  border: 1px solid var(--mb-glass-border);
+  backdrop-filter: blur(var(--mb-glass-blur));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --mb-glass-bg: #FFFFFF;
+    --mb-glass-blur: 0px;
+  }
+
+  .mb-glass {
+    background: var(--mb-white);
+    backdrop-filter: none;
+  }
+}
