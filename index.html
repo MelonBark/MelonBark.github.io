@@ -20,6 +20,11 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/assets/css/melonbark-tokens.css">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-motion");
+    }
+  </script>
   <script type="application/ld+json">{
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -52,7 +57,7 @@
       <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="/consulting.html">Consulting</a>
         <a href="/products/truth-toggle.html">Truth Toggle</a>
-        <a href="/products/submail.html">Products</a>
+        <a href="/index.html#products">Products</a>
         <a href="/web-design/galena-ohio.html">Web design</a>
         <a href="/contact.html">Contact</a>
       </nav>
@@ -62,28 +67,18 @@
     
     <section class="hero hero-home">
       <div class="wrap hero-stage">
-        <div class="hero-lockup" role="img" aria-label="Melon Bark">
-          <svg class="logo-lockup logo-wordmark" viewBox="0 0 193.3329 28.928461" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <g transform="translate(-8.3335464,-45.538668)">
-              <g transform="translate(5.7214552)" fill="#000000">
-                <text class="logo-mel" x="0.15642478" y="73.406731" font-size="38.1" font-family="Microsoft Sans Serif, Segoe UI, Inter, Arial, sans-serif">Mel</text>
-                <text class="logo-bark" x="85.882141" y="73.401085" font-size="38.1" font-family="Microsoft Sans Serif, Segoe UI, Inter, Arial, sans-serif">n Bark</text>
-              </g>
-            </g>
-          </svg>
-          <span class="melon-slot">
-          <img class="hero-melon" src="/assets/melon-mark.svg" alt="" width="193" height="29">
-          </span>
-        </div>
-        <h1>Keep domains, email, and accounts under your control</h1>
-        <p class="lede">Melon Bark LLC is a family business in Genoa Township, Ohio. Our team handles the technology and the design, and the kids help out. The work is prevention first: admin access, domain ownership, and the small automations that stop a lockout from becoming a lost week.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="/contact.html">Email us</a>
-          <a class="btn btn-secondary" href="/consulting.html">See consulting</a>
+        <div class="hero-copy">
+          <h1>Keep domains, email, and accounts under your control</h1>
+          <p class="lede">Melon Bark LLC is a family business in Genoa Township, Ohio. Our team handles the technology and the design, and the kids help out. The work is prevention first: admin access, domain ownership, and the small automations that stop a lockout from becoming a lost week.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/contact.html">Email us</a>
+            <a class="btn btn-secondary" href="/consulting.html">See consulting</a>
+          </div>
         </div>
       </div>
+      <img class="hero-melon" src="/assets/melon-circle.svg" alt="" width="320" height="320">
     </section>
-    <section class="section band-primary field-rich">
+    <section class="section band-primary field-rich what-we-do">
       <div class="wrap">
         <p class="label">What we do</p>
         <h2 class="reveal-heading">What Melon Bark does</h2>
@@ -100,8 +95,8 @@
           </article>
           <article class="card tile tile-taupe">
             <h3>Apps you can install</h3>
-            <p>Truth Toggle and SubMail are live browser extensions. Space Stream is a Windows app that is coming soon.</p>
-            <p><a href="/products/submail.html">Browse products</a></p>
+            <p>Truth Toggle and SubMail are browser extensions.</p>
+            <p><a href="/products/submail.html">See SubMail</a></p>
           </article>
         </div>
       </div>
@@ -117,15 +112,13 @@
         </ol>
       </div>
     </section>
-    <section class="section band-secondary field-rich">
+    <section class="section band-secondary field-rich" id="products">
       <div class="wrap">
-        <p class="label">Products</p>
         <h2 class="reveal-heading">Products</h2>
         <div class="product-grid">
           <article class="card product-card product-featured">
-            <p class="label">Live</p>
             <h3>Truth Toggle</h3>
-            <p>Redirect Wikipedia pages to Grokipedia, and switch the destination in settings. Version 1.7.</p>
+            <p>Redirect Wikipedia pages to Grokipedia, and switch the destination in settings.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/truth-toggle/kgfkaghiiamchkndmoplhpjekacpnejb">Install for Chrome</a>
               <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/lcnklpeggjplfcdgmhhhajifahpilbak">Install for Edge</a>
@@ -133,27 +126,22 @@
             <p><a href="/products/truth-toggle.html">Truth Toggle details</a></p>
           </article>
           <article class="card product-card">
-            <p class="label">Live</p>
             <h3>SubMail</h3>
-            <p>Create a unique email sub-address for each site so you can see where mail came from and shut off a leaked address.</p>
-            <p><a href="/products/submail.html">Open SubMail</a></p>
-          </article>
-          <article class="card product-card product-soon">
-            <p class="label">Coming soon</p>
-            <h3>Space Stream</h3>
-            <p>A Windows app from Melon Bark LLC. It is not available to download yet.</p>
-            <p><a href="/products/space-stream.html">Space Stream details</a></p>
+            <p>A browser extension that creates a unique email sub-address for each site so you can see where mail came from and shut off a leaked address.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/hcmgcodnielkkdnmklmoiomhkeljakgk" rel="noopener" target="_blank">Add to Chrome <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Chrome Web Store</span></a>
+              <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/submail/fdfjclenceddnafobbbojbigeedbbhfk" rel="noopener" target="_blank">Add to Edge <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Microsoft Edge Add-ons</span></a>
+            </div>
+            <p><a href="/products/submail.html">See SubMail</a></p>
           </article>
         </div>
       </div>
     </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="callout">
-          <h2 class="reveal-heading">Galena and remote clients</h2>
-          <p>Web design for local businesses stays on the <a href="/web-design/galena-ohio.html">Galena web design</a> page. Consulting and automation work can run remotely.</p>
-          <p><a class="btn btn-secondary" href="mailto:hello@melonbark.com?subject=Melon%20Bark%20inquiry">Email us</a></p>
-        </div>
+    <section class="section band-taupe" id="galena">
+      <div class="wrap galena-panel">
+        <h2 class="reveal-heading">A family business in Galena, Ohio</h2>
+        <p>Melon Bark is a family business based in Galena, Ohio. The technical work happens here, a designer in the family shapes how things look, and the kids help test what we build. We make small, useful software and help nearby businesses keep their domains, email and admin access in good order. If you're in Central Ohio, we'd be glad to meet for coffee.</p>
+        <p><a class="btn btn-secondary" href="mailto:hello@melonbark.com?subject=Melon%20Bark%20inquiry">Email us</a></p>
       </div>
     </section>
     
@@ -163,7 +151,6 @@
       <div class="footer-links">
         <a href="/consulting.html">Consulting</a>
         <a href="/products/submail.html">SubMail</a>
-        <a href="/products/space-stream.html">Space Stream</a>
         <a href="/products/truth-toggle.html">Truth Toggle</a>
         <a href="/web-design/galena-ohio.html">Galena web design</a>
         <a href="/privacy-policy/privacy.html">Privacy Policy</a>

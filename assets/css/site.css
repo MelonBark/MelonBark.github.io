@@ -112,14 +112,12 @@ a:hover {
   width: auto;
 }
 
-.logo-lockup,
-.hero-melon {
+.logo-lockup {
   display: block;
   overflow: visible;
 }
 
 .logo-lockup path,
-.hero-melon path,
 .logo-lockup text {
   fill: var(--mb-logo);
 }
@@ -137,6 +135,8 @@ a:hover {
 }
 
 .hero-home {
+  position: relative;
+  overflow-x: clip;
   padding: var(--mb-space-8) 0 var(--mb-space-7);
   background: var(--mb-primary);
   color: var(--mb-black);
@@ -161,41 +161,27 @@ a:hover {
 }
 
 .hero-stage {
-  text-align: center;
+  text-align: left;
 }
 
-.hero-stage h1,
-.hero-stage .lede,
-.hero-stage .actions {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.hero-stage .actions {
-  justify-content: center;
-}
-
-.hero-lockup {
+.hero-copy {
   position: relative;
-  width: min(720px, 86vw);
-  margin: 0 auto var(--mb-space-6);
-}
-
-.hero-lockup .logo-wordmark {
-  width: 100%;
-  height: auto;
-}
-
-.melon-slot {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  z-index: 1;
+  max-width: min(46ch, calc(100% - (var(--melon-size, 220px) * 0.75) - 16px));
 }
 
 .hero-melon {
-  width: 100%;
-  height: 100%;
-  transform-origin: 38.2% 52%;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 0;
+  display: block;
+  width: var(--melon-size, 220px);
+  height: var(--melon-size, 220px);
+  max-width: none;
+  pointer-events: none;
+  transform: translate(25%, -50%);
+  transform-origin: center center;
   will-change: transform, opacity;
 }
 
@@ -243,11 +229,17 @@ a:hover {
   border: 1px solid transparent;
   font: inherit;
   font-weight: 600;
-  font-size: 14px;
-  letter-spacing: var(--mb-tracking-label);
-  text-transform: uppercase;
+  font-size: var(--mb-step-0);
+  letter-spacing: 0;
   text-decoration: none;
   cursor: pointer;
+  gap: 8px;
+}
+
+.ext-icon {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
 }
 
 .btn-primary {
@@ -389,7 +381,21 @@ p {
 }
 
 .band-taupe.field-rich {
-  background: var(--mb-taupe);
+  background: var(--mb-taupe-strong);
+  color: var(--mb-white);
+}
+
+.band-taupe.field-rich .label,
+.band-taupe.field-rich .muted,
+.band-taupe.field-rich h2,
+.band-taupe.field-rich h3,
+.band-taupe.field-rich p,
+.band-taupe.field-rich a:not(.btn) {
+  color: var(--mb-white);
+}
+
+.band-taupe.field-rich a:not(.btn) {
+  text-decoration: underline;
 }
 
 .field-rich .card,
@@ -427,21 +433,26 @@ p {
   position: relative;
 }
 
-.steps::before {
-  content: "";
-  position: absolute;
-  left: 15px;
-  top: 16px;
-  bottom: 16px;
-  width: 2px;
-  background: var(--mb-border);
-  transform-origin: top center;
-}
-
 .steps li {
   display: grid;
   grid-template-columns: 32px 1fr;
   gap: var(--mb-space-3);
+  position: relative;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: calc(-1 * var(--mb-space-4));
+  width: 2px;
+  background: var(--mb-border);
+  z-index: 0;
+}
+
+.band-taupe.field-rich .steps li:not(:last-child)::after {
+  background: var(--mb-white);
 }
 
 .steps li::before {
@@ -456,6 +467,8 @@ p {
   place-items: center;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 1;
 }
 
 .callout {
@@ -473,12 +486,10 @@ p {
 .product-grid {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
-  grid-template-rows: auto auto;
   gap: var(--mb-grid-gutter);
 }
 
 .product-featured {
-  grid-row: 1 / span 2;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -487,10 +498,6 @@ p {
 
 .product-featured h3 {
   font-size: var(--mb-step-3);
-}
-
-.product-soon {
-  background: var(--mb-white);
 }
 
 .hero-product {
@@ -506,14 +513,12 @@ p {
   color: var(--mb-black);
 }
 
-.hero-soon {
-  background: var(--mb-taupe);
-  color: var(--mb-black);
+.galena-panel {
+  max-width: 62ch;
 }
 
-.hero-soon .label,
-.hero-soon a:not(.btn) {
-  color: var(--mb-black);
+.galena-panel p:last-child {
+  margin-bottom: 0;
 }
 
 .legal {
@@ -641,8 +646,12 @@ textarea {
     height: 22px;
   }
 
-  .hero-lockup {
-    width: min(460px, 92vw);
+  .hero-copy {
+    max-width: calc(100% - (var(--melon-size, 160px) * 0.78) - 12px);
+  }
+
+  .hero-melon {
+    top: calc(var(--mb-space-7) + (var(--melon-size, 160px) / 2));
   }
 
   .hero,
@@ -662,101 +671,56 @@ textarea {
   }
 }
 
+.what-we-do .grid {
+  perspective: 900px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .js-motion .what-we-do .card {
+    transform-origin: top center;
+    transform: rotateX(-90deg);
+    transition: transform 360ms var(--mb-ease);
+    backface-visibility: hidden;
+  }
+
+  .js-motion .what-we-do .card.is-open {
+    transform: rotateX(0deg);
+  }
+
+  .js-motion .what-we-do .card:nth-child(2) {
+    transition-delay: 60ms;
+  }
+
+  .js-motion .what-we-do .card:nth-child(3) {
+    transition-delay: 120ms;
+  }
+
   @supports (animation-timeline: scroll()) {
     .home .hero-melon {
       animation: roll-melon linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 420px;
-    }
-  }
-
-  @supports (animation-timeline: view()) {
-    .steps li::before {
-      animation: mark-step linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
-    .steps::before {
-      animation: draw-line linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 55%;
-    }
-
-    .grid .card {
-      animation: slide-panel linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-
-    .grid .card:nth-child(2) {
-      animation-range: entry 8% entry 78%;
-    }
-
-    .grid .card:nth-child(3) {
-      animation-range: entry 16% entry 86%;
-    }
-
-    .product-grid .card {
-      animation: slide-panel linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-
-    .product-grid .card:nth-child(2) {
-      animation-range: entry 8% entry 78%;
-    }
-
-    .product-grid .card:nth-child(3) {
-      animation-range: entry 16% entry 86%;
-    }
-
-    .reveal-heading {
-      animation: reveal-heading linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      animation-range: 0 480px;
     }
   }
 }
 
 .home.roll-fallback .hero-melon {
-  transform: translateX(var(--roll-x, 0px)) rotate(var(--roll-deg, 0deg)) scale(var(--roll-scale, 1));
+  transform: translate(calc(25% + var(--roll-x, 0px)), -50%) rotate(var(--roll-deg, 0deg));
   opacity: var(--roll-opacity, 1);
-}
-
-@keyframes mark-step {
-  from { background: var(--mb-surface-2); }
-  to { background: var(--mb-primary); }
 }
 
 @keyframes roll-melon {
   0% {
-    transform: translateX(0) rotate(0deg) scale(1);
+    transform: translate(25%, -50%) rotate(0deg);
     opacity: 1;
   }
-  72% {
+  78% {
     opacity: 1;
   }
   100% {
-    transform: translateX(var(--roll-distance, 42vw)) rotate(var(--roll-turn, 540deg)) scale(0.72);
+    transform: translate(calc(25% + var(--roll-distance, 42vw)), -50%) rotate(var(--roll-turn, 540deg));
     opacity: 0;
   }
-}
-
-@keyframes slide-panel {
-  from { transform: translateY(var(--mb-slide-distance)); }
-  to { transform: translateY(0); }
-}
-
-@keyframes draw-line {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
-
-@keyframes reveal-heading {
-  from { clip-path: inset(0 18% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -769,8 +733,12 @@ textarea {
   }
 
   .hero-melon {
-    transform: none;
+    transform: translate(25%, -50%);
     opacity: 1;
+  }
+
+  .what-we-do .card {
+    transform: none;
   }
 }
 
