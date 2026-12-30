@@ -1,4 +1,4 @@
-Checking 297 paths against http://127.0.0.1:4173
+Checking 299 paths against http://127.0.0.1:4173
 OK   200 /
 OK   200 /.\web-design\galena-ohio
 OK   200 /.\web-design\galena-ohio.html
@@ -228,12 +228,14 @@ OK   200 /assets/card_images/WebApp-Design-Card3.jfif
 OK   200 /assets/card_images/WebApp-Design-Card4.jfif
 OK   200 /assets/card_images/pexels-fauxels-3183197.jpg
 OK   200 /assets/card_images/pexels-negativespace-34140.jpg
+OK   200 /assets/css/melonbark-tokens.css
 OK   200 /assets/css/site.css
 OK   200 /assets/favicon-16x16.png
 OK   200 /assets/favicon-32x32.png
 OK   200 /assets/favicon.ico
 OK   200 /assets/fonts/inter-latin.woff2
 OK   200 /assets/js/site.js
+OK   200 /assets/melon-mark.svg
 OK   200 /assets/submail.svg
 OK   200 /atom.xml
 OK   200 /cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js
@@ -297,4 +299,15 @@ OK   200 /web-design/galena-ohio
 OK   200 /web-design/galena-ohio.html
 OK   200 /~/Styles/MelonBark.css
 
-All 297 paths returned HTTP 200.
+Checking 9 nav and footer links against http://127.0.0.1:4173
+OK   200 /consulting.html
+OK   200 /contact.html
+OK   200 /cookie-policy/cookies.html
+OK   200 /privacy-policy/privacy.html
+OK   200 /products/space-stream.html
+OK   200 /products/submail.html
+OK   200 /products/truth-toggle.html
+OK   200 /terms-of-use/terms.html
+OK   200 /web-design/galena-ohio.html
+
+All 299 paths and 9 nav and footer links returned HTTP 200.

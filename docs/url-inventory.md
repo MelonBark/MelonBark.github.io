@@ -1,6 +1,6 @@
 # melonbark.com URL inventory
 
-Total paths: 297
+Total paths: 298
 
 | Path | Sources |
 | --- | --- |
@@ -239,6 +239,7 @@ Total paths: 297
 | `/assets/favicon.ico` | repo-file |
 | `/assets/fonts/inter-latin.woff2` | repo-file |
 | `/assets/js/site.js` | repo-file |
+| `/assets/melon-mark.svg` | repo-file |
 | `/assets/submail.svg` | repo-file |
 | `/atom.xml` | repo-file, wayback |
 | `/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js` | repo-file, wayback |
@@ -273,15 +274,15 @@ Total paths: 297
 | `/privacy-policy/privacy.html` | footer-link, internal-link, repo-file, sitemap, store-or-legacy, wayback |
 | `/private/` | pretty-url, wayback |
 | `/private/index.html` | repo-file |
-| `/products/effimail` | pretty-url, sitemap, wayback |
-| `/products/effimail.html` | footer-link, internal-link, repo-file, store-or-legacy |
+| `/products/effimail` | pretty-url, wayback |
+| `/products/effimail.html` | repo-file, store-or-legacy |
 | `/products/site.webmanifest` | repo-file, wayback |
 | `/products/space-stream` | pretty-url, sitemap |
 | `/products/space-stream.html` | footer-link, internal-link, repo-file |
 | `/products/submail` | pretty-url, sitemap, wayback |
 | `/products/submail.html` | footer-link, internal-link, nav-link, repo-file, store-or-legacy |
 | `/products/truth-toggle` | pretty-url, sitemap |
-| `/products/truth-toggle.html` | footer-link, internal-link, repo-file |
+| `/products/truth-toggle.html` | footer-link, internal-link, nav-link, repo-file |
 | `/robots.txt` | repo-file, wayback |
 | `/sample-data/weather.json` | internal-link, repo-file |
 | `/script/script.js` | repo-file, wayback |
