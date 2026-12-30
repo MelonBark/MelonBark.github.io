@@ -48,12 +48,54 @@ def check(base: str, path: str) -> tuple[int, str]:
         return 0, str(err)
 
 
+def nav_footer_paths() -> list[str]:
+    found: set[str] = set()
+    skip = {".git", ".playwright-mcp", ".preview-before", "_framework", "_content"}
+    for html in ROOT.rglob("*.html"):
+        if any(part in skip for part in html.parts):
+            continue
+        text = html.read_text(errors="ignore")
+        for marker, closer in (('id="site-nav"', "</nav>"), ('class="footer-links"', "</div>")):
+            start = text.find(marker)
+            if start < 0:
+                continue
+            end = text.find(closer, start)
+            chunk = text[start:end]
+            for token in chunk.split('href="')[1:]:
+                href = token.split('"', 1)[0]
+                if href.startswith("/") and not href.startswith("//"):
+                    found.add(href.split("#", 1)[0])
+    return sorted(found)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="http://127.0.0.1:4173")
+    parser.add_argument(
+        "--nav-only",
+        action="store_true",
+        help="Check only header nav and footer links. Use this on a plain static server.",
+    )
     args = parser.parse_args()
-    inventory = json.loads(INVENTORY.read_text())
     failures = []
+    if args.nav_only:
+        paths = nav_footer_paths()
+        print(f"Checking {len(paths)} nav and footer links against {args.base}")
+        for path in paths:
+            status, detail = check(args.base, path)
+            flag = "OK" if status == 200 else "FAIL"
+            if status != 200:
+                failures.append((path, status, detail))
+            print(f"{flag:4} {status:3} {path}")
+        if failures:
+            print(f"\n{len(failures)} nav or footer link(s) failed:")
+            for path, status, detail in failures:
+                print(f"  {status} {path} ({detail})")
+            return 1
+        print(f"\nAll {len(paths)} nav and footer links returned HTTP 200.")
+        return 0
+
+    inventory = json.loads(INVENTORY.read_text())
     print(f"Checking {len(inventory)} paths against {args.base}")
     for item in inventory:
         path = item["path"]
@@ -66,12 +108,20 @@ def main() -> int:
             flag = "FAIL"
             failures.append((path, status, "redirect not allowed"))
         print(f"{flag:4} {status:3} {path}")
+    nav_paths = nav_footer_paths()
+    print(f"\nChecking {len(nav_paths)} nav and footer links against {args.base}")
+    for path in nav_paths:
+        status, detail = check(args.base, path)
+        flag = "OK" if status == 200 else "FAIL"
+        if status != 200:
+            failures.append((path, status, detail))
+        print(f"{flag:4} {status:3} {path}")
     if failures:
         print(f"\n{len(failures)} path(s) failed:")
         for path, status, detail in failures:
             print(f"  {status} {path} ({detail})")
         return 1
-    print(f"\nAll {len(inventory)} paths returned HTTP 200.")
+    print(f"\nAll {len(inventory)} paths and {len(nav_paths)} nav and footer links returned HTTP 200.")
     return 0
 
 

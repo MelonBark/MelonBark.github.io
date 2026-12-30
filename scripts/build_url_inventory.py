@@ -47,7 +47,7 @@ def main() -> None:
     for loc in sitemap.findall(".//sm:loc", ns):
         add(paths, urlparse(loc.text).path or "/", "sitemap")
 
-    # Internal links from HTML.
+    # Internal links from HTML, including every header nav and footer link.
     for html in ROOT.rglob("*.html"):
         if any(part in skip_dirs for part in html.parts):
             continue
@@ -56,6 +56,19 @@ def main() -> None:
             href = token.split('"', 1)[0]
             if href.startswith("/") and not href.startswith("//"):
                 add(paths, href.split("#", 1)[0], "internal-link")
+        for block_name, source in (("site-nav", "nav-link"), ("footer-links", "footer-link")):
+            marker = f'class="{block_name}"' if block_name == "site-nav" else f'class="{block_name}"'
+            if block_name == "site-nav":
+                marker = 'id="site-nav"'
+            start = text.find(marker)
+            if start < 0:
+                continue
+            end = text.find("</nav>", start) if block_name == "site-nav" else text.find("</div>", start)
+            chunk = text[start:end]
+            for token in chunk.split('href="')[1:]:
+                href = token.split('"', 1)[0]
+                if href.startswith("/") and not href.startswith("//"):
+                    add(paths, href.split("#", 1)[0], source)
 
     wayback = ROOT / "docs" / "wayback-cdx.json"
     if wayback.exists():
