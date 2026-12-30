@@ -1,0 +1,29 @@
+name: Check legacy URLs
+
+on:
+  pull_request:
+  push:
+    branches:
+      - cursor/deslop-melonbark-site-144e
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build URL inventory
+        run: python3 scripts/build_url_inventory.py
+      - name: Serve site like GitHub Pages
+        run: python3 scripts/pages_server.py --port 4173 --root . &
+      - name: Wait for server
+        run: |
+          for i in $(seq 1 20); do
+            if curl -sf -o /dev/null http://127.0.0.1:4173/; then
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "server did not start"
+          exit 1
+      - name: Request every inventoried path
+        run: python3 scripts/check_legacy_urls.py --base http://127.0.0.1:4173

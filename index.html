@@ -1,127 +1,164 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Melon Bark | Loading...</title>
-    <base href="/" />
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
-    <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
-    <link href="manifest.json" rel="manifest" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
-    <link rel="stylesheet" href="/Styles/MelonBark.css">
-    <style>
-        body, html {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            background-color: black;
-        }
-
-        #loading-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            font-family: 'Roboto', Arial, sans-serif;
-            color: white;
-            z-index: 1000;
-        }
-
-        #melon-bark-logo {
-            width: 150px;
-            height: 150px;
-            animation: pulseLogo 4s ease-in-out infinite;
-            filter: invert(1);
-        }
-
-        @keyframes pulseLogo {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            20% {
-                transform: rotate(180deg);
-            }
-
-            50% {
-                transform: rotate(360deg);
-            }
-
-            75% {
-                transform: rotate(360deg);
-                animation-timing-function: ease-out;
-            }
-
-            100% {
-                transform: rotate(0deg);
-            }
-        }
-
-        #loading-text {
-            font-size: 24px;
-            margin-top: 20px;
-            animation: fadeToBlack 2s ease-in-out infinite;
-        }
-
-        @keyframes fadeToBlack {
-            0% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melon Bark LLC: Prevention consulting, automation, and apps</title>
+  <meta name="description" content="Melon Bark LLC helps small businesses keep control of domains, email, and accounts, and ships small apps that do one job well.">
+  <link rel="canonical" href="https://melonbark.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Melon Bark">
+  <meta property="og:title" content="Melon Bark LLC: Prevention consulting, automation, and apps">
+  <meta property="og:description" content="Melon Bark LLC helps small businesses keep control of domains, email, and accounts, and ships small apps that do one job well.">
+  <meta property="og:url" content="https://melonbark.com/">
+  <meta property="og:image" content="https://melonbark.com/assets/android-chrome-512x512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#8CC63F">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Melon Bark LLC",
+      "url": "https://melonbark.com/",
+      "email": "hello@melonbark.com",
+      "areaServed": ["Galena, Ohio", "Central Ohio", "Remote"],
+      "founder": "Mark Noble",
+      "description": "Small-business IT prevention consulting, automation, and sellable apps."
+    }</script>
 </head>
-
 <body>
-    <div id="loading-container">
-        <img id="melon-bark-logo" src="/assets/black_on_white-square.svg" alt="Melon Bark Logo">
-        <h1 id="loading-text">Loading...</h1>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/favicon-32x32.png" width="32" height="32" alt="">
+        <span>Melon Bark</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/consulting">Consulting</a>
+        <a href="/products/submail">Products</a>
+        <a href="/web-design/galena-ohio">Web design</a>
+        <a href="/contact">Contact</a>
+      </nav>
     </div>
-
-    <div id="app"></div>
-
-    <div id="blazor-error-ui">
-        An unhandled error has occurred.
-        <a href="" class="reload">Reload</a>
-        <a class="dismiss">🗙</a>
+  </header>
+  <main id="main">
+    
+    <section class="hero">
+      <div class="wrap">
+        <h1>Keep domains, email, and accounts under your control</h1>
+        <p class="lede">Melon Bark LLC is Mark Noble's consulting practice in Galena, Ohio. The work is prevention first: admin access, domain ownership, and the small automations that stop a lockout from becoming a lost week.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contact">Email Mark</a>
+          <a class="btn btn-secondary" href="/consulting">See consulting</a>
+        </div>
+      </div>
+    </section>
+    <section class="section band">
+      <div class="wrap">
+        <h2>What Melon Bark does</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Prevention consulting</h3>
+            <p>Review who can administer domains, email, and key accounts. Leave with a written list of owners, recovery paths, and the next fix.</p>
+            <p><a href="/consulting">Read the consulting scope</a></p>
+          </article>
+          <article class="card">
+            <h3>AI and automation</h3>
+            <p>Build a small workflow that removes repeat work: intake, follow-up, reporting, or a check that used to live in someone's head.</p>
+            <p><a href="/consulting">See how a project starts</a></p>
+          </article>
+          <article class="card">
+            <h3>Apps you can install</h3>
+            <p>SubMail, Truth Toggle, and Space Stream are products you can install. EffiMail is a waitlist, not a live service.</p>
+            <p><a href="/products/submail">Browse products</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <h2>How a consulting job starts</h2>
+        <ol class="steps">
+          <li><div><h3>Describe the risk</h3><p>Say what you cannot afford to lose: a domain, a mailbox, an admin login, or a weekly task that keeps slipping.</p></div></li>
+          <li><div><h3>Check public records and access</h3><p>Melon Bark looks at public domain and email records, and at the access list you choose to share. Passwords are never requested.</p></div></li>
+          <li><div><h3>Leave with a fix list</h3><p>You get the findings, the owner of each item, and the next action. Work stops when the agreed scope is done.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section band">
+      <div class="wrap">
+        <h2>Products</h2>
+        <div class="rail-wrap product-rail" tabindex="0" aria-label="Product cards">
+          <article>
+            <div class="card">
+              <h3>SubMail</h3>
+              <p class="status">Live browser extension</p>
+              <p>Create a unique email sub-address for each site so you can see where mail came from and shut off a leaked address.</p>
+              <p><a href="/products/submail">Open SubMail</a></p>
+            </div>
+          </article>
+          <article>
+            <div class="card">
+              <h3>Space Stream</h3>
+              <p class="status">Microsoft Store app</p>
+              <p>A Windows app from Melon Bark LLC. Store ID 9P52PRGTH4MM.</p>
+              <p><a href="/products/space-stream">Open Space Stream</a></p>
+            </div>
+          </article>
+          <article>
+            <div class="card">
+              <h3>Truth Toggle</h3>
+              <p class="status">Live browser extension</p>
+              <p>Redirect Wikipedia pages to Grokipedia, and switch the destination in settings.</p>
+              <p><a href="/products/truth-toggle">Open Truth Toggle</a></p>
+            </div>
+          </article>
+          <article>
+            <div class="card">
+              <h3>EffiMail</h3>
+              <p class="status">Waitlist</p>
+              <p>A planned mailbox service. It is not available to buy or install yet.</p>
+              <p><a href="/products/effimail">Open EffiMail</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="callout">
+          <h2>Galena and remote clients</h2>
+          <p>Web design for local businesses stays on the <a href="/web-design/galena-ohio">Galena web design</a> page. Consulting and automation work can run remotely.</p>
+          <p><a class="btn btn-secondary" href="mailto:hello@melonbark.com?subject=Melon%20Bark%20inquiry">Email Mark</a></p>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/consulting">Consulting</a>
+        <a href="/products/submail">SubMail</a>
+        <a href="/products/effimail">EffiMail</a>
+        <a href="/products/space-stream">Space Stream</a>
+        <a href="/products/truth-toggle">Truth Toggle</a>
+        <a href="/web-design/galena-ohio">Galena web design</a>
+        <a href="/privacy-policy/privacy">Privacy Policy</a>
+        <a href="/terms-of-use/terms">Terms of Use</a>
+        <a href="/cookie-policy/cookies">Cookie Policy</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <p class="muted">Melon Bark LLC, Galena, Ohio. <a href="mailto:hello@melonbark.com">hello@melonbark.com</a></p>
+      <p class="muted">© 2026 Melon Bark, LLC.</p>
     </div>
-    <script src="_framework/blazor.webassembly.js"></script>
-    <script src="_content/MudBlazor/MudBlazor.min.js"></script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function () {
-                navigator.serviceWorker.register('/service-worker.js').then(function (registration) {
-                    console.log('Service Worker registered with scope:', registration.scope);
-                }).catch(function (error) {
-                    console.log('Service Worker registration failed:', error);
-                });
-            });
-        }
-
-        // Function to hide loading screen
-        window.hideLoadingScreen = function () {
-            const loadingContainer = document.getElementById('loading-container');
-            if (loadingContainer) {
-                loadingContainer.style.display = 'none';
-            }
-        };
-    </script>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
 </body>
-
 </html>

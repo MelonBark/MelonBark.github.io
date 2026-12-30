@@ -1,0 +1,1874 @@
+[
+  {
+    "path": "/",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.\\web-design\\galena-ohio",
+    "sources": [
+      "pretty-url"
+    ]
+  },
+  {
+    "path": "/.\\web-design\\galena-ohio.html",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.gitignore",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/.nojekyll",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/.well-known/ai-plugin.json",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.well-known/assetlinks.json",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.well-known/dnt-policy.txt",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.well-known/gpc.json",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.well-known/nodeinfo",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.well-known/openid-configuration",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.well-known/security.txt",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/.well-known/trust.txt",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/404",
+    "sources": [
+      "pretty-url"
+    ]
+  },
+  {
+    "path": "/404.html",
+    "sources": [
+      "repo-file",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/CNAME",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/Styles/MelonBark.css",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_content/MudBlazor/MudBlazor.min.css",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/_content/MudBlazor/MudBlazor.min.js",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/_framework/HtmlAgilityPack.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/HtmlAgilityPack.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/HtmlAgilityPack.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/MelonBarkMudBlazor.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/MelonBarkMudBlazor.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/MelonBarkMudBlazor.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.Forms.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.Forms.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.Forms.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.Web.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.Web.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.Web.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.WebAssembly.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.WebAssembly.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.WebAssembly.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.AspNetCore.Components.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.Abstractions.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.Abstractions.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.Abstractions.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.Json.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.Json.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.Json.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Configuration.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.DependencyInjection.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.DependencyInjection.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.DependencyInjection.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Localization.Abstractions.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Localization.Abstractions.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Localization.Abstractions.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Localization.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Localization.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Localization.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Logging.Abstractions.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Logging.Abstractions.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Logging.Abstractions.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Logging.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Logging.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Logging.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Options.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Options.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Options.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Primitives.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Primitives.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.Extensions.Primitives.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.JSInterop.WebAssembly.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.JSInterop.WebAssembly.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.JSInterop.WebAssembly.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.JSInterop.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.JSInterop.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/Microsoft.JSInterop.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/MudBlazor.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/MudBlazor.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/MudBlazor.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Concurrent.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Concurrent.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Concurrent.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Immutable.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Immutable.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Immutable.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.NonGeneric.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.NonGeneric.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.NonGeneric.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Specialized.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Specialized.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.Specialized.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Collections.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.Annotations.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.Annotations.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.Annotations.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.Primitives.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.Primitives.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.Primitives.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.TypeConverter.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.TypeConverter.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.TypeConverter.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ComponentModel.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Console.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Console.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Console.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Diagnostics.DiagnosticSource.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Diagnostics.DiagnosticSource.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Diagnostics.DiagnosticSource.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Diagnostics.TraceSource.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Diagnostics.TraceSource.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Diagnostics.TraceSource.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Linq.Expressions.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Linq.Expressions.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Linq.Expressions.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Linq.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Linq.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Linq.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Memory.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Memory.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Memory.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Http.Json.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Http.Json.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Http.Json.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Http.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Http.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Http.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Primitives.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Primitives.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Primitives.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Requests.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Requests.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.Requests.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.WebHeaderCollection.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.WebHeaderCollection.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.WebHeaderCollection.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.WebProxy.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.WebProxy.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Net.WebProxy.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ObjectModel.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ObjectModel.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.ObjectModel.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.CoreLib.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.CoreLib.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.CoreLib.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.Uri.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.Uri.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.Uri.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.Xml.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.Xml.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Private.Xml.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Runtime.InteropServices.JavaScript.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Runtime.InteropServices.JavaScript.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Runtime.InteropServices.JavaScript.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Runtime.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Runtime.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Runtime.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Security.Cryptography.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Security.Cryptography.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Security.Cryptography.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.Encodings.Web.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.Encodings.Web.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.Encodings.Web.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.Json.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.Json.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.Json.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.RegularExpressions.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.RegularExpressions.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.Text.RegularExpressions.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/System.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/blazor.boot.json",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/blazor.boot.json.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/blazor.boot.json.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/blazor.webassembly.js",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/_framework/blazor.webassembly.js.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/blazor.webassembly.js.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.js",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.js.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.js.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.native.js",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.native.js.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.native.js.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.native.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.native.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.native.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.runtime.js",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.runtime.js.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/dotnet.runtime.js.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_CJK.dat",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_CJK.dat.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_CJK.dat.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_EFIGS.dat",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_EFIGS.dat.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_EFIGS.dat.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_no_CJK.dat",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_no_CJK.dat.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/icudt_no_CJK.dat.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/netstandard.wasm",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/netstandard.wasm.br",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/_framework/netstandard.wasm.gz",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/admin/",
+    "sources": [
+      "pretty-url",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/admin/index.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/ads.txt",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/app-ads.txt",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/assets/EffiMailBlackLogo.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/EffiMailWhiteLogo.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/MelonBarkBlackLogo.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/MelonBarkLogoStyle.svg",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/MelonBarkWhiteLogo.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/android-chrome-192x192.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/android-chrome-512x512.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/apple-touch-icon.png",
+    "sources": [
+      "internal-link",
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/assets/black_on_white-square.svg",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/assets/card_images/EffiMail-Card1.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/EffiMail-Card2.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/EffiMail-Card3.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/EffiMail-Card4.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/SubMail-Card1.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/WebApp-Design-Card1.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/WebApp-Design-Card2.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/WebApp-Design-Card3.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/WebApp-Design-Card4.jfif",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/pexels-fauxels-3183197.jpg",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/card_images/pexels-negativespace-34140.jpg",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/css/site.css",
+    "sources": [
+      "internal-link",
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/favicon-16x16.png",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/assets/favicon-32x32.png",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/assets/favicon.ico",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/fonts/inter-latin.woff2",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/js/site.js",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/assets/submail.svg",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/atom.xml",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/cgi-bin/",
+    "sources": [
+      "pretty-url",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/cgi-bin/index.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/consulting",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap"
+    ]
+  },
+  {
+    "path": "/consulting.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/contact",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap"
+    ]
+  },
+  {
+    "path": "/contact.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/cookie-policy/",
+    "sources": [
+      "pretty-url"
+    ]
+  },
+  {
+    "path": "/cookie-policy/cookies",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/cookie-policy/cookies.html",
+    "sources": [
+      "internal-link",
+      "repo-file",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/cookie-policy/index.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/counter",
+    "sources": [
+      "pretty-url",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/counter.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/favicon.ico",
+    "sources": [
+      "internal-link",
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/feed.xml",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/feed/",
+    "sources": [
+      "pretty-url",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/feed/index.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/feeds/all.atom.xml",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/fetchdata",
+    "sources": [
+      "pretty-url",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/fetchdata.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/icon-512.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/images/apple-touch-icon.png",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/images/favicon.ico",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/index.html",
+    "sources": [
+      "repo-file",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/index.xml",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/manifest.json",
+    "sources": [
+      "internal-link",
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/privacy-policy/",
+    "sources": [
+      "pretty-url"
+    ]
+  },
+  {
+    "path": "/privacy-policy/index.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/privacy-policy/privacy",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/privacy-policy/privacy.html",
+    "sources": [
+      "internal-link",
+      "repo-file",
+      "sitemap",
+      "store-or-legacy",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/private/",
+    "sources": [
+      "pretty-url",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/private/index.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/products/effimail",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/products/effimail.html",
+    "sources": [
+      "repo-file",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/products/site.webmanifest",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/products/space-stream",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap"
+    ]
+  },
+  {
+    "path": "/products/space-stream.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/products/submail",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/products/submail.html",
+    "sources": [
+      "repo-file",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/products/truth-toggle",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap"
+    ]
+  },
+  {
+    "path": "/products/truth-toggle.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/robots.txt",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/sample-data/weather.json",
+    "sources": [
+      "internal-link",
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/script/script.js",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/script/w3-include-html.js",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/service-worker-assets.js",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/service-worker.js",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/site.webmanifest",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/sitemap.xml",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/styles/style.css",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/svg/submail.svg",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/temp/",
+    "sources": [
+      "pretty-url",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/temp/index.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/terms-of-use/",
+    "sources": [
+      "pretty-url"
+    ]
+  },
+  {
+    "path": "/terms-of-use/index.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/terms-of-use/terms",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/terms-of-use/terms.html",
+    "sources": [
+      "internal-link",
+      "repo-file",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/web-design/galena-ohio",
+    "sources": [
+      "internal-link",
+      "pretty-url",
+      "sitemap",
+      "wayback"
+    ]
+  },
+  {
+    "path": "/web-design/galena-ohio.html",
+    "sources": [
+      "repo-file",
+      "store-or-legacy"
+    ]
+  },
+  {
+    "path": "/~/Styles/MelonBark.css",
+    "sources": [
+      "repo-file",
+      "wayback"
+    ]
+  }
+]
