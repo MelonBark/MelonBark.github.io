@@ -1,6 +1,6 @@
 # melonbark.com URL inventory
 
-Total paths: 297
+Total paths: 301
 
 | Path | Sources |
 | --- | --- |
@@ -233,6 +233,7 @@ Total paths: 297
 | `/assets/card_images/WebApp-Design-Card4.jfif` | repo-file |
 | `/assets/card_images/pexels-fauxels-3183197.jpg` | repo-file |
 | `/assets/card_images/pexels-negativespace-34140.jpg` | repo-file |
+| `/assets/css/melonbark-tokens.css` | internal-link, repo-file |
 | `/assets/css/site.css` | internal-link, repo-file |
 | `/assets/favicon-16x16.png` | repo-file, wayback |
 | `/assets/favicon-32x32.png` | repo-file, wayback |
@@ -261,6 +262,9 @@ Total paths: 297
 | `/feeds/all.atom.xml` | repo-file, wayback |
 | `/fetchdata` | pretty-url, store-or-legacy |
 | `/fetchdata.html` | repo-file |
+| `/home_melon_roll_mid.png` | repo-file |
+| `/home_token_panels.png` | repo-file |
+| `/home_tokens_hero.png` | repo-file |
 | `/icon-512.png` | repo-file |
 | `/images/apple-touch-icon.png` | repo-file, wayback |
 | `/images/favicon.ico` | repo-file, wayback |

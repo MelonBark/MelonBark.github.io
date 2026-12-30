@@ -1396,6 +1396,13 @@
     ]
   },
   {
+    "path": "/assets/css/melonbark-tokens.css",
+    "sources": [
+      "internal-link",
+      "repo-file"
+    ]
+  },
+  {
     "path": "/assets/css/site.css",
     "sources": [
       "internal-link",
@@ -1585,6 +1592,24 @@
   },
   {
     "path": "/fetchdata.html",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/home_melon_roll_mid.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/home_token_panels.png",
+    "sources": [
+      "repo-file"
+    ]
+  },
+  {
+    "path": "/home_tokens_hero.png",
     "sources": [
       "repo-file"
     ]
