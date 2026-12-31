@@ -64,7 +64,7 @@ def nav_footer_paths() -> list[str]:
             for token in chunk.split('href="')[1:]:
                 href = token.split('"', 1)[0]
                 if href.startswith("/") and not href.startswith("//"):
-                    found.add(href.split("#", 1)[0])
+                    found.add(href.split("#", 1)[0].split("?", 1)[0])
     return sorted(found)
 
 
@@ -98,7 +98,7 @@ def main() -> int:
     inventory = json.loads(INVENTORY.read_text())
     print(f"Checking {len(inventory)} paths against {args.base}")
     for item in inventory:
-        path = item["path"]
+        path = item["path"].split("?", 1)[0]
         status, detail = check(args.base, path)
         flag = "OK"
         if status != 200:

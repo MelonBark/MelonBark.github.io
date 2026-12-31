@@ -17,6 +17,7 @@ ORIGINAL_REPO_PATHS = []
 
 
 def add(paths: dict, path: str, source: str) -> None:
+    path = path.split("#", 1)[0].split("?", 1)[0]
     if not path.startswith("/"):
         path = "/" + path
     paths.setdefault(path, set()).add(source)
