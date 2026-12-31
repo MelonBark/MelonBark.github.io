@@ -19,6 +19,8 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/assets/fonts/selawik-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/selawik-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -26,8 +28,8 @@
       });
     }
   </script>
-  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261231m">
+  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231o">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261231o">
   <script type="application/ld+json">{
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -68,13 +70,16 @@
   </header>
   <main id="main">
     
-    <section class="hero">
-      <div class="wrap">
+    <section class="hero hero-split">
+      <div class="hero-split-block" aria-hidden="true"></div>
+      <div class="wrap hero-split-inner">
+        <div class="hero-split-copy">
         <h1 class="page-title">Page not found</h1>
         <p class="lede">That address is not a page on this site. Use the links below, or email our team if a store listing sent you here.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/">Go home</a>
           <a class="btn btn-secondary" href="/privacy-policy/privacy.html">Privacy Policy</a>
+        </div>
         </div>
       </div>
     </section>
@@ -96,6 +101,6 @@
       <p class="muted">© 2026 Melon Bark, LLC.</p>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261231m" defer></script>
+  <script src="/assets/js/site.js?v=20261231o" defer></script>
 </body>
 </html>

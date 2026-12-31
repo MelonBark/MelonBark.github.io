@@ -19,6 +19,8 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/assets/fonts/selawik-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/selawik-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -26,8 +28,8 @@
       });
     }
   </script>
-  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261231m">
+  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231o">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261231o">
   <script type="application/ld+json">{
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -68,8 +70,10 @@
   </header>
   <main id="main">
     
-    <section class="hero hero-product">
-      <div class="wrap">
+    <section class="hero hero-split hero-split-secondary">
+      <div class="hero-split-block" aria-hidden="true"></div>
+      <div class="wrap hero-split-inner">
+        <div class="hero-split-copy">
         <h1 class="page-title">SubMail</h1>
         <p class="lede">SubMail creates a unique email sub-address for a site, so later mail shows where the address was used. If that address starts getting spam, you can stop using it.</p>
         <p class="status">Browser extension.</p>
@@ -77,6 +81,8 @@
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/hcmgcodnielkkdnmklmoiomhkeljakgk" rel="noopener" target="_blank">Add to Chrome <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Chrome Web Store</span></a>
           <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/submail/fdfjclenceddnafobbbojbigeedbbhfk" rel="noopener" target="_blank">Add to Edge <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Microsoft Edge Add-ons</span></a>
         </div>
+        </div>
+        <figure class="hero-split-media"><img src="/assets/products/submail.webp" width="1280" height="800" alt="SubMail context menu inserting an email sub-address on a signup form"></figure>
       </div>
     </section>
     <section class="section band">
@@ -108,6 +114,6 @@
       <p class="muted">© 2026 Melon Bark, LLC.</p>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261231m" defer></script>
+  <script src="/assets/js/site.js?v=20261231o" defer></script>
 </body>
 </html>

@@ -19,6 +19,8 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/assets/fonts/selawik-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/selawik-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -26,8 +28,8 @@
       });
     }
   </script>
-  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261231m">
+  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231o">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261231o">
   <script type="application/ld+json">{
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -68,22 +70,25 @@
   </header>
   <main id="main">
     
-    <section class="hero">
-      <div class="wrap">
+    <section class="hero hero-split">
+      <div class="hero-split-block" aria-hidden="true"></div>
+      <div class="wrap hero-split-inner">
+        <div class="hero-split-copy">
         <h1 class="page-title">Prevention consulting and automation</h1>
         <p class="lede">The job is to keep a small business in control of its domains, email, and admin accounts, then automate the repeat work that still depends on someone remembering it.</p>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:hello@melonbark.com?subject=Consulting%20inquiry">Email us</a>
+        </div>
         </div>
       </div>
     </section>
     <section class="section band">
       <div class="wrap">
         <h2 class="reveal-heading">What gets checked</h2>
-        <div class="grid">
-          <article class="card"><h3>Domain ownership</h3><p>Registrar account owner, renewal path, DNS host, and whether the person who pays the bill can still sign in.</p></article>
-          <article class="card"><h3>Admin access</h3><p>Who holds admin rights on email, DNS, hosting, and key SaaS tools, and how those rights are recovered if someone leaves.</p></article>
-          <article class="card"><h3>Email authentication</h3><p>SPF, DKIM, DMARC, and related DNS records, written in plain language with the record that needs to change.</p></article>
+        <div class="rule-columns">
+          <article><h3>Domain ownership</h3><p>Registrar account owner, renewal path, DNS host, and whether the person who pays the bill can still sign in.</p></article>
+          <article><h3>Admin access</h3><p>Who holds admin rights on email, DNS, hosting, and key SaaS tools, and how those rights are recovered if someone leaves.</p></article>
+          <article><h3>Email authentication</h3><p>SPF, DKIM, DMARC, and related DNS records, written in plain language with the record that needs to change.</p></article>
         </div>
       </div>
     </section>
@@ -114,6 +119,6 @@
       <p class="muted">© 2026 Melon Bark, LLC.</p>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261231m" defer></script>
+  <script src="/assets/js/site.js?v=20261231o" defer></script>
 </body>
 </html>

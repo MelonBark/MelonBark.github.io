@@ -19,6 +19,8 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/assets/fonts/selawik-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/selawik-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -26,8 +28,8 @@
       });
     }
   </script>
-  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261231m">
+  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231o">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261231o">
   <script type="application/ld+json">{
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -68,30 +70,33 @@
   </header>
   <main id="main">
     
-    <section class="hero hero-product">
-      <div class="wrap">
+    <section class="hero hero-split hero-split-secondary">
+      <div class="hero-split-block" aria-hidden="true"></div>
+      <div class="wrap hero-split-inner">
+        <div class="hero-split-copy">
         <h1 class="page-title">Truth Toggle</h1>
         <p class="lede">Truth Toggle redirects Wikipedia pages to Grokipedia. Settings let you change the destination. The extension runs in the browser.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/truth-toggle/kgfkaghiiamchkndmoplhpjekacpnejb" rel="noopener" target="_blank">Add to Chrome <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Chrome Web Store</span></a>
           <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/lcnklpeggjplfcdgmhhhajifahpilbak" rel="noopener" target="_blank">Add to Edge <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Microsoft Edge Add-ons</span></a>
         </div>
+        </div>
+        <figure class="hero-split-media"><img src="/assets/products/truth-toggle.webp" width="640" height="400" alt="Truth Toggle redirecting a Wikipedia page to the Grokipedia article for Ohio"></figure>
       </div>
     </section>
-    <section class="section band-primary field-rich">
+    <section class="section band">
       <div class="wrap">
-        <p class="label">What it does</p>
         <h2 class="reveal-heading">A redirect you can change</h2>
-        <div class="grid">
-          <article class="card">
+        <div class="rule-columns">
+          <article>
             <h3>Open Grokipedia</h3>
             <p>Truth Toggle sends Wikipedia pages to Grokipedia.</p>
           </article>
-          <article class="card">
+          <article>
             <h3>Change the destination</h3>
             <p>Settings let you switch where the redirect goes.</p>
           </article>
-          <article class="card">
+          <article>
             <h3>Stay in the browser</h3>
             <p>The extension does not send page data to a Melon Bark server.</p>
           </article>
@@ -115,6 +120,6 @@
       <p class="muted">© 2026 Melon Bark, LLC.</p>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261231m" defer></script>
+  <script src="/assets/js/site.js?v=20261231o" defer></script>
 </body>
 </html>

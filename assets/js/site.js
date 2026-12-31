@@ -54,6 +54,12 @@
   if (melon) {
     sizeMelon();
     measureRoll();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        sizeMelon();
+        measureRoll();
+      });
+    }
     window.addEventListener("resize", function () {
       sizeMelon();
       measureRoll();
@@ -88,7 +94,8 @@
     var grid = whatWeDo && whatWeDo.querySelector(".grid");
     if (!grid) return 24;
     var gap = parseFloat(getComputedStyle(grid).rowGap);
-    return isNaN(gap) ? 24 : gap;
+    if (isNaN(gap)) return 24;
+    return Math.max(24, gap);
   }
 
   function finishLine() {

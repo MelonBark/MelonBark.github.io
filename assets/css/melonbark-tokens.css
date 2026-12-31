@@ -61,7 +61,7 @@
   --mb-logo: #000000;
   --mb-logo-inverse: #FFFFFF;
   --mb-max: var(--mb-content-max);
-  --mb-header: 64px;
+  --mb-header: 80px;
 }
 
 .mb-glass {
