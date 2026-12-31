@@ -672,27 +672,29 @@ textarea {
 }
 
 .what-we-do .grid {
-  perspective: 900px;
+  perspective: 800px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .js-motion .what-we-do .card {
     transform-origin: top center;
     transform: rotateX(-90deg);
-    transition: transform 360ms var(--mb-ease);
+    opacity: 1;
+    transition: transform 650ms cubic-bezier(0.22, 1.12, 0.36, 1);
     backface-visibility: hidden;
   }
 
   .js-motion .what-we-do .card.is-open {
     transform: rotateX(0deg);
+    opacity: 1;
   }
 
   .js-motion .what-we-do .card:nth-child(2) {
-    transition-delay: 60ms;
+    transition-delay: 150ms;
   }
 
   .js-motion .what-we-do .card:nth-child(3) {
-    transition-delay: 120ms;
+    transition-delay: 300ms;
   }
 
   @supports (animation-timeline: scroll()) {

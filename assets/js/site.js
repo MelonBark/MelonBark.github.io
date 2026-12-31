@@ -80,26 +80,28 @@
   }
 
   var cards = document.querySelectorAll(".what-we-do .card");
+  var cardGrid = document.querySelector(".what-we-do .grid");
+  function openCards() {
+    cards.forEach(function (card) {
+      card.classList.add("is-open");
+    });
+  }
   if (cards.length) {
-    if (reduce || !document.documentElement.classList.contains("js-motion") || !("IntersectionObserver" in window)) {
-      cards.forEach(function (card) {
-        card.classList.add("is-open");
-      });
+    if (reduce || !document.documentElement.classList.contains("js-motion") || !("IntersectionObserver" in window) || !cardGrid) {
+      openCards();
     } else {
       var cardObserver = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              entry.target.classList.add("is-open");
-              cardObserver.unobserve(entry.target);
+              openCards();
+              cardObserver.disconnect();
             }
           });
         },
-        { threshold: 0.2 }
+        { rootMargin: "0px 0px -25% 0px", threshold: 0 }
       );
-      cards.forEach(function (card) {
-        cardObserver.observe(card);
-      });
+      cardObserver.observe(cardGrid);
     }
   }
 
