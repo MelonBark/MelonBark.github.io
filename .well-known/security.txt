@@ -1,0 +1,3 @@
+Contact: mailto:hello@melonbark.com
+Preferred-Languages: en
+Canonical: https://melonbark.com/.well-known/security.txt
