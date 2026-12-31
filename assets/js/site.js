@@ -79,30 +79,46 @@
     }
   }
 
-  var cards = document.querySelectorAll(".what-we-do .card");
-  var cardGrid = document.querySelector(".what-we-do .grid");
-  function openCards() {
-    cards.forEach(function (card) {
-      card.classList.add("is-open");
+  var blinds = document.querySelectorAll(".what-we-do .blind");
+  var whatWeDo = document.querySelector(".what-we-do");
+  var supportsView = CSS.supports("animation-timeline: view()");
+  var blindTicking = false;
+
+  function blindRange(index) {
+    if (window.innerWidth <= 800) return { start: 0, end: 1 };
+    if (index === 0) return { start: 0, end: 0.7 };
+    if (index === 1) return { start: 0.15, end: 0.85 };
+    return { start: 0.3, end: 1 };
+  }
+
+  function applyBlinds() {
+    blindTicking = false;
+    if (!blinds.length || reduce) return;
+    var vh = window.innerHeight;
+    blinds.forEach(function (blind, index) {
+      var box = blind.getBoundingClientRect();
+      var height = Math.max(1, box.height);
+      var entry = (vh - box.top) / height;
+      var range = blindRange(index);
+      var progress = (entry - range.start) / (range.end - range.start);
+      if (entry >= range.end || box.bottom <= vh) progress = Math.max(progress, entry >= range.end ? 1 : progress);
+      if (entry >= range.end) progress = 1;
+      progress = Math.min(1, Math.max(0, progress));
+      blind.style.setProperty("--blind-angle", (-90 * (1 - progress)).toFixed(2) + "deg");
     });
   }
-  if (cards.length) {
-    if (reduce || !document.documentElement.classList.contains("js-motion") || !("IntersectionObserver" in window) || !cardGrid) {
-      openCards();
-    } else {
-      var cardObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              openCards();
-              cardObserver.disconnect();
-            }
-          });
-        },
-        { rootMargin: "0px 0px -25% 0px", threshold: 0 }
-      );
-      cardObserver.observe(cardGrid);
-    }
+
+  function onBlindScroll() {
+    if (blindTicking) return;
+    blindTicking = true;
+    window.requestAnimationFrame(applyBlinds);
+  }
+
+  if (blinds.length && whatWeDo && !reduce && document.documentElement.classList.contains("js-motion") && !supportsView) {
+    whatWeDo.classList.add("blind-fallback");
+    applyBlinds();
+    window.addEventListener("scroll", onBlindScroll, { passive: true });
+    window.addEventListener("resize", onBlindScroll);
   }
 
   if ("serviceWorker" in navigator) {
