@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://melonbark.com/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/web-design/galena-ohio</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/products/submail</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/products/truth-toggle</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/consulting</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/contact</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/privacy-policy/privacy</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/privacy-policy/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/terms-of-use/terms</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://melonbark.com/cookie-policy/cookies</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://melonbark.com/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://melonbark.com/consulting</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://melonbark.com/contact</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://melonbark.com/cookie-policy/cookies</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://melonbark.com/privacy-policy/privacy.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://melonbark.com/products/submail</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://melonbark.com/products/truth-toggle</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://melonbark.com/terms-of-use/terms</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://melonbark.com/web-design/galena-ohio</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

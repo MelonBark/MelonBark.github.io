@@ -12,6 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check sitemap is current
+        run: python3 scripts/build_sitemap.py --check
       - name: Build URL inventory
         run: python3 scripts/build_url_inventory.py
       - name: Serve site like GitHub Pages

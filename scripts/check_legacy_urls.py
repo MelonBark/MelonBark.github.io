@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "docs" / "url-inventory.json"
+SITEMAP = ROOT / "sitemap.xml"
 
 # Policy paths that store listings already use. These must be 200 with no redirect.
 NO_REDIRECT = {
@@ -34,18 +35,57 @@ def encode_path(path: str) -> str:
     return quote(path, safe="/:@")
 
 
-def check(base: str, path: str) -> tuple[int, str]:
+def fetch(base: str, path: str) -> tuple[int, str]:
     url = base.rstrip("/") + encode_path(path)
     req = urllib.request.Request(url, method="GET")
     opener = urllib.request.build_opener(NoRedirect)
     try:
         with opener.open(req, timeout=20) as resp:
-            body = resp.read(200)
-            return resp.status, body[:80].decode("utf-8", "replace")
+            body = resp.read().decode("utf-8", "replace")
+            return resp.status, body
     except urllib.error.HTTPError as err:
         return err.code, str(err.reason)
     except Exception as err:  # noqa: BLE001
         return 0, str(err)
+
+
+def check(base: str, path: str) -> tuple[int, str]:
+    status, body = fetch(base, path)
+    return status, body[:80]
+
+
+def sitemap_paths() -> list[str]:
+    if not SITEMAP.exists():
+        return []
+    text = SITEMAP.read_text(encoding="utf-8")
+    paths = []
+    for loc in re_locs(text):
+        if not loc.startswith("https://melonbark.com"):
+            paths.append(loc)
+            continue
+        path = loc[len("https://melonbark.com"):] or "/"
+        paths.append(path)
+    return paths
+
+
+def re_locs(text: str) -> list[str]:
+    import re
+    return re.findall(r"<loc>(.*?)</loc>", text)
+
+
+def page_meta_ok(body: str) -> str | None:
+    checks = {
+        "title": "<title>",
+        "description": 'name="description"',
+        "canonical": 'rel="canonical"',
+        "og:title": 'property="og:title"',
+        "og:description": 'property="og:description"',
+        "og:url": 'property="og:url"',
+    }
+    missing = [name for name, needle in checks.items() if needle not in body]
+    if missing:
+        return "missing " + ", ".join(missing)
+    return None
 
 
 def nav_footer_paths() -> list[str]:
@@ -121,7 +161,25 @@ def main() -> int:
         for path, status, detail in failures:
             print(f"  {status} {path} ({detail})")
         return 1
-    print(f"\nAll {len(inventory)} paths and {len(nav_paths)} nav and footer links returned HTTP 200.")
+    sitemap = sitemap_paths()
+    print(f"\nChecking {len(sitemap)} sitemap URLs against {args.base}")
+    for path in sitemap:
+        status, body = fetch(args.base, path)
+        problem = None
+        if status != 200:
+            problem = body
+        else:
+            problem = page_meta_ok(body)
+        flag = "OK" if problem is None else "FAIL"
+        if problem is not None:
+            failures.append((path, status, problem))
+        print(f"{flag:4} {status:3} {path}")
+    if failures:
+        print(f"\n{len(failures)} path(s) failed:")
+        for path, status, detail in failures:
+            print(f"  {status} {path} ({detail})")
+        return 1
+    print(f"\nAll {len(inventory)} paths, {len(nav_paths)} nav and footer links, and {len(sitemap)} sitemap URLs returned HTTP 200.")
     return 0
 
 
