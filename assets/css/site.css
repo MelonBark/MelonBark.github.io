@@ -613,19 +613,23 @@ p {
 
 .product-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: var(--mb-grid-gutter);
+  align-items: stretch;
 }
 
-.product-featured {
+.product-card {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  min-height: 100%;
+  height: 100%;
 }
 
-.product-featured h3 {
-  font-size: var(--mb-step-3);
+.product-card .actions {
+  margin-top: auto;
+}
+
+.product-card > p:last-child {
+  margin-bottom: 0;
 }
 
 .hero-product {
@@ -766,8 +770,8 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .product-featured {
-    grid-row: auto;
+  .product-card .actions {
+    margin-top: var(--mb-space-3);
   }
 
   .brand .logo-lockup {
