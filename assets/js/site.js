@@ -84,30 +84,40 @@
   var supportsView = CSS.supports("animation-timeline: view()");
   var blindTicking = false;
 
-  function blindRange(index) {
-    if (window.innerWidth <= 800) return { start: 0, end: 0.5 };
-    if (index === 0) return { start: 0, end: 0.35 };
-    if (index === 1) return { start: 0.25, end: 0.6 };
-    return { start: 0.65, end: 1 };
+  function gridGap() {
+    var grid = whatWeDo && whatWeDo.querySelector(".grid");
+    if (!grid) return 24;
+    var gap = parseFloat(getComputedStyle(grid).rowGap);
+    return isNaN(gap) ? 24 : gap;
+  }
+
+  function finishLine() {
+    return window.innerHeight;
+  }
+
+  function easeMid(t) {
+    return Math.pow(t, 1.7);
   }
 
   function blindProgress(blind, index) {
     var box = blind.getBoundingClientRect();
-    var height = Math.max(1, box.height);
-    var entry = (window.innerHeight - box.top) / height;
-    var range = blindRange(index);
-    var progress = (entry - range.start) / (range.end - range.start);
-    if (entry >= range.end) progress = 1;
-    return Math.min(1, Math.max(0, progress));
+    var vh = window.innerHeight;
+    var gap = gridGap();
+    var startTop = vh * 0.9;
+    var endTop = finishLine() - gap - box.height;
+    if (endTop >= startTop - 8) endTop = startTop - 8;
+    if (box.top >= startTop) return 0;
+    if (box.top <= endTop) return 1;
+    var linear = (startTop - box.top) / (startTop - endTop);
+    return easeMid(Math.min(1, Math.max(0, linear)));
   }
 
   function applyBlinds() {
     blindTicking = false;
     if (!blinds.length || reduce) return;
-    var vh = window.innerHeight;
     blinds.forEach(function (blind, index) {
       var progress = blindProgress(blind, index);
-      blind.style.setProperty("--blind-angle", (-110 * (1 - progress)).toFixed(2) + "deg");
+      blind.style.setProperty("--blind-angle", (-100 * (1 - progress)).toFixed(2) + "deg");
     });
   }
 
@@ -266,7 +276,7 @@
     window.addEventListener("resize", onStepScroll);
   }
 
-  if (blinds.length && whatWeDo && !reduce && document.documentElement.classList.contains("js-motion") && !supportsView) {
+  if (blinds.length && whatWeDo && !reduce && document.documentElement.classList.contains("js-motion")) {
     whatWeDo.classList.add("blind-fallback");
     applyBlinds();
     window.addEventListener("scroll", onBlindScroll, { passive: true });

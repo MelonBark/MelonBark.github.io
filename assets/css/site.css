@@ -809,6 +809,7 @@ textarea {
 
 .what-we-do .blind .card {
   height: 100%;
+  backface-visibility: visible;
 }
 
 .what-we-do .card h3 {
@@ -823,7 +824,7 @@ textarea {
 
 @keyframes blind-pivot {
   from {
-    transform: rotateX(-110deg);
+    transform: rotateX(-100deg);
     opacity: 1;
   }
   to {
@@ -870,60 +871,11 @@ textarea {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .js-motion .what-we-do .blind:nth-child(1) {
-      view-timeline-name: --blind-1;
-      view-timeline-axis: block;
-    }
-
-    .js-motion .what-we-do .blind:nth-child(2) {
-      view-timeline-name: --blind-2;
-      view-timeline-axis: block;
-    }
-
-    .js-motion .what-we-do .blind:nth-child(3) {
-      view-timeline-name: --blind-3;
-      view-timeline-axis: block;
-    }
-
-    .js-motion .what-we-do .blind .card {
-      transform-origin: top center;
-      opacity: 1;
-      animation: blind-pivot linear both;
-      animation-range: entry 0% entry 50%;
-    }
-
-    .js-motion .what-we-do .blind:nth-child(1) .card {
-      animation-timeline: --blind-1;
-    }
-
-    .js-motion .what-we-do .blind:nth-child(2) .card {
-      animation-timeline: --blind-2;
-    }
-
-    .js-motion .what-we-do .blind:nth-child(3) .card {
-      animation-timeline: --blind-3;
-    }
-
-    @media (min-width: 801px) {
-      .js-motion .what-we-do .blind:nth-child(1) .card {
-        animation-range: entry 0% entry 35%;
-      }
-
-      .js-motion .what-we-do .blind:nth-child(2) .card {
-        animation-range: entry 25% entry 60%;
-      }
-
-      .js-motion .what-we-do .blind:nth-child(3) .card {
-        animation-range: entry 65% entry 100%;
-      }
-    }
-  }
-
   .js-motion .what-we-do.blind-fallback .blind .card {
     transform-origin: top center;
-    transform: rotateX(var(--blind-angle, -110deg));
+    transform: rotateX(var(--blind-angle, -100deg));
     opacity: 1;
+    backface-visibility: visible;
   }
 
   .js-motion .what-we-do .blind .card.is-snapping {
