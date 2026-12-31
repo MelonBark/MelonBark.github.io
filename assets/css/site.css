@@ -1143,8 +1143,8 @@ h3 {
   position: absolute;
   right: 0;
   top: 0;
+  bottom: 0;
   width: calc((100% - min(var(--mb-content-max), 100% - 48px)) / 2 + 200px);
-  height: 28%;
   background: var(--mb-secondary);
 }
 
@@ -1502,7 +1502,12 @@ h3 {
   }
 
   .hero-color-back {
-    display: none;
+    display: block;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    width: calc(var(--melon-size, 160px) * 0.36);
+    height: calc(var(--melon-size, 160px) + var(--mb-space-6) + 8px);
   }
 
   .hero-copy::before {
