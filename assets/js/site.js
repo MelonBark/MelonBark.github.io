@@ -85,10 +85,20 @@
   var blindTicking = false;
 
   function blindRange(index) {
-    if (window.innerWidth <= 800) return { start: 0, end: 1 };
-    if (index === 0) return { start: 0, end: 0.7 };
-    if (index === 1) return { start: 0.15, end: 0.85 };
-    return { start: 0.3, end: 1 };
+    if (window.innerWidth <= 800) return { start: 0, end: 0.5 };
+    if (index === 0) return { start: 0, end: 0.35 };
+    if (index === 1) return { start: 0.25, end: 0.6 };
+    return { start: 0.65, end: 1 };
+  }
+
+  function blindProgress(blind, index) {
+    var box = blind.getBoundingClientRect();
+    var height = Math.max(1, box.height);
+    var entry = (window.innerHeight - box.top) / height;
+    var range = blindRange(index);
+    var progress = (entry - range.start) / (range.end - range.start);
+    if (entry >= range.end) progress = 1;
+    return Math.min(1, Math.max(0, progress));
   }
 
   function applyBlinds() {
@@ -96,15 +106,8 @@
     if (!blinds.length || reduce) return;
     var vh = window.innerHeight;
     blinds.forEach(function (blind, index) {
-      var box = blind.getBoundingClientRect();
-      var height = Math.max(1, box.height);
-      var entry = (vh - box.top) / height;
-      var range = blindRange(index);
-      var progress = (entry - range.start) / (range.end - range.start);
-      if (entry >= range.end || box.bottom <= vh) progress = Math.max(progress, entry >= range.end ? 1 : progress);
-      if (entry >= range.end) progress = 1;
-      progress = Math.min(1, Math.max(0, progress));
-      blind.style.setProperty("--blind-angle", (-90 * (1 - progress)).toFixed(2) + "deg");
+      var progress = blindProgress(blind, index);
+      blind.style.setProperty("--blind-angle", (-110 * (1 - progress)).toFixed(2) + "deg");
     });
   }
 
@@ -119,6 +122,10 @@
   var stepTicking = false;
   var step2Landed = false;
   var step3Landed = false;
+  var step1Open = false;
+  var blindSnapped = [false, false, false];
+  var blindSnapReady = false;
+  var snapTicking = false;
 
   function measureDrops() {
     if (processSteps.length < 3) return;
@@ -135,14 +142,28 @@
     return Math.min(1, Math.max(0, (vh - box.top) / Math.max(1, box.height)));
   }
 
-  function setBounce(step, landedFlagName) {
+  function setUnfurled(step, open) {
+    if (open) {
+      step.classList.remove("is-rolling");
+      step.classList.add("is-unfurled");
+    } else if (step.classList.contains("is-unfurled")) {
+      step.classList.remove("is-unfurled");
+      step.classList.add("is-rolling");
+    }
+  }
+
+  function setBounce(step) {
     var land = step.querySelector(".step-land");
     land.classList.remove("is-bouncing");
     void land.offsetWidth;
     land.classList.add("is-bouncing");
-    land.addEventListener("animationend", function () {
+    land.addEventListener("animationend", function (event) {
+      if (event.target !== land) return;
       land.classList.remove("is-bouncing");
-    }, { once: true });
+      if ((step === processSteps[1] && step2Landed) || (step === processSteps[2] && step3Landed)) {
+        setUnfurled(step, true);
+      }
+    });
   }
 
   function applySteps() {
@@ -165,6 +186,16 @@
     var dropEl3 = processSteps[2].querySelector(".step-drop");
     drop2 = Math.abs(dropEl2.getBoundingClientRect().top - processSteps[1].getBoundingClientRect().top) < 2.5 ? 1 : 0;
     drop3 = Math.abs(dropEl3.getBoundingClientRect().top - processSteps[2].getBoundingClientRect().top) < 2.5 ? 1 : 0;
+    var sectionTop = process.getBoundingClientRect().top;
+    if (sectionTop < window.innerHeight * 0.92) {
+      if (!step1Open) {
+        step1Open = true;
+        setUnfurled(processSteps[0], true);
+      }
+    } else if (sectionTop > window.innerHeight) {
+      step1Open = false;
+      setUnfurled(processSteps[0], false);
+    }
     if (drop2 >= 0.995) {
       if (!step2Landed) {
         step2Landed = true;
@@ -173,6 +204,7 @@
     } else if (drop2 < 0.9) {
       step2Landed = false;
       processSteps[1].querySelector(".step-land").classList.remove("is-bouncing");
+      setUnfurled(processSteps[1], false);
     }
     if (drop3 >= 0.995) {
       if (!step3Landed) {
@@ -182,7 +214,42 @@
     } else if (drop3 < 0.9) {
       step3Landed = false;
       processSteps[2].querySelector(".step-land").classList.remove("is-bouncing");
+      setUnfurled(processSteps[2], false);
     }
+  }
+
+  function playSnap(card) {
+    card.classList.remove("is-snapping");
+    void card.offsetWidth;
+    card.classList.add("is-snapping");
+    card.addEventListener("animationend", function () {
+      card.classList.remove("is-snapping");
+    }, { once: true });
+  }
+
+  function watchSnaps() {
+    snapTicking = false;
+    if (!blinds.length || reduce) return;
+    blinds.forEach(function (blind, index) {
+      var card = blind.querySelector(".card");
+      var progress = blindProgress(blind, index);
+      if (progress >= 0.995) {
+        if (!blindSnapped[index]) {
+          blindSnapped[index] = true;
+          if (blindSnapReady) playSnap(card);
+        }
+      } else if (progress < 0.9) {
+        blindSnapped[index] = false;
+        card.classList.remove("is-snapping");
+      }
+    });
+    blindSnapReady = true;
+  }
+
+  function onSnapScroll() {
+    if (snapTicking) return;
+    snapTicking = true;
+    window.requestAnimationFrame(watchSnaps);
   }
 
   function onStepScroll() {
@@ -204,6 +271,12 @@
     applyBlinds();
     window.addEventListener("scroll", onBlindScroll, { passive: true });
     window.addEventListener("resize", onBlindScroll);
+  }
+
+  if (blinds.length && !reduce && document.documentElement.classList.contains("js-motion")) {
+    watchSnaps();
+    window.addEventListener("scroll", onSnapScroll, { passive: true });
+    window.addEventListener("resize", onSnapScroll);
   }
 
   if ("serviceWorker" in navigator) {
