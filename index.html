@@ -32,8 +32,8 @@
       });
     }
   </script>
-  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231o">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261231o">
+  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231q">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261231q">
   <script>
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("js-motion");
@@ -92,6 +92,7 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="/consulting.html">Consulting</a>
+        <a href="/products/submail.html">SubMail</a>
         <a href="/products/truth-toggle.html">Truth Toggle</a>
         <a href="/index.html#products">Products</a>
         <a href="/web-design/galena-ohio.html">Web design</a>
@@ -105,7 +106,6 @@
       <div class="hero-layers" aria-hidden="true">
         <div class="hero-color"></div>
         <div class="hero-color-back"></div>
-        <div class="hero-glass mb-glass"></div>
       </div>
       <div class="wrap hero-stage">
         <div class="hero-copy">
@@ -140,7 +140,7 @@
           <div class="blind">
             <article class="card tile tile-taupe">
               <h3>Universal Apps and Browser Extensions</h3>
-              <p>Truth Toggle and SubMail are browser extensions.</p>
+              <p>SubMail and Truth Toggle are browser extensions.</p>
               <p><a href="/products/submail.html">See SubMail</a></p>
             </article>
           </div>
@@ -183,6 +183,25 @@
         <h2 class="reveal-heading">Products</h2>
         <div class="product-grid">
           <article class="card product-card">
+            <figure class="product-shot product-demo">
+              <video autoplay muted loop playsinline poster="/assets/products/submail-demo-poster.png" width="860" height="720" aria-describedby="submail-demo-home">
+                <source src="/assets/products/submail-demo.webm" type="video/webm">
+                <source src="/assets/products/submail-demo.mp4" type="video/mp4">
+              </video>
+              <button class="btn btn-primary product-demo-play" type="button" hidden>Play demo</button>
+              <p class="visually-hidden" id="submail-demo-home">On a demo sign-up form for example-shop.test, the email field is filled with name@example.com. SubMail then changes it to the site sub-address name+example-shop.test@example.com, and the added +example-shop.test part is underlined.</p>
+            </figure>
+            <div class="product-copy mb-glass">
+            <h3>SubMail</h3>
+            <p>A browser extension that creates a unique email sub-address for each site so you can see where mail came from and shut off a leaked address.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/hcmgcodnielkkdnmklmoiomhkeljakgk" rel="noopener" target="_blank">Add to Chrome <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Chrome Web Store</span></a>
+              <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/submail/fdfjclenceddnafobbbojbigeedbbhfk" rel="noopener" target="_blank">Add to Edge <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Microsoft Edge Add-ons</span></a>
+            </div>
+            <p><a href="/products/submail.html">See SubMail</a></p>
+            </div>
+          </article>
+          <article class="card product-card">
             <figure class="product-shot">
               <img src="/assets/products/truth-toggle.webp" width="640" height="400" alt="Truth Toggle redirecting a Wikipedia page to the Grokipedia article for Ohio" loading="lazy">
             </figure>
@@ -194,20 +213,6 @@
               <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/lcnklpeggjplfcdgmhhhajifahpilbak" rel="noopener" target="_blank">Add to Edge <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Microsoft Edge Add-ons</span></a>
             </div>
             <p><a href="/products/truth-toggle.html">See Truth Toggle</a></p>
-            </div>
-          </article>
-          <article class="card product-card">
-            <figure class="product-shot">
-              <img src="/assets/products/submail.webp" width="1280" height="800" alt="SubMail context menu inserting an email sub-address on a signup form" loading="lazy">
-            </figure>
-            <div class="product-copy mb-glass">
-            <h3>SubMail</h3>
-            <p>A browser extension that creates a unique email sub-address for each site so you can see where mail came from and shut off a leaked address.</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/hcmgcodnielkkdnmklmoiomhkeljakgk" rel="noopener" target="_blank">Add to Chrome <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Chrome Web Store</span></a>
-              <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/submail/fdfjclenceddnafobbbojbigeedbbhfk" rel="noopener" target="_blank">Add to Edge <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Microsoft Edge Add-ons</span></a>
-            </div>
-            <p><a href="/products/submail.html">See SubMail</a></p>
             </div>
           </article>
         </div>
@@ -240,6 +245,6 @@
       <p class="muted">© 2026 Melon Bark, LLC.</p>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261231o" defer></script>
+  <script src="/assets/js/site.js?v=20261231q" defer></script>
 </body>
 </html>

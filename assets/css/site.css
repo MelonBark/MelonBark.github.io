@@ -1148,15 +1148,6 @@ h3 {
   background: var(--mb-secondary);
 }
 
-.hero-glass {
-  position: absolute;
-  right: calc((100% - min(var(--mb-content-max), 100% - 48px)) / 2 + 160px);
-  bottom: var(--mb-space-7);
-  width: 440px;
-  height: 44%;
-  border-radius: var(--mb-radius-panel);
-}
-
 .hero-stage {
   position: relative;
   z-index: 1;
@@ -1275,12 +1266,38 @@ h3 {
   background: var(--mb-surface);
 }
 
-.product-shot img {
+.product-shot img,
+.product-shot video,
+.hero-split-media video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   max-width: none;
+}
+
+.product-shot.product-demo,
+.hero-split-media.product-demo {
+  position: relative;
+  aspect-ratio: 860 / 720;
+  background: var(--mb-surface);
+}
+
+.product-shot.product-demo video,
+.hero-split-media.product-demo video {
+  object-fit: contain;
+  height: auto;
+}
+
+.product-demo-play {
+  position: absolute;
+  left: var(--mb-space-3);
+  bottom: var(--mb-space-3);
+  z-index: 2;
+}
+
+.product-demo-play[hidden] {
+  display: none;
 }
 
 .product-copy {
@@ -1296,6 +1313,10 @@ h3 {
 
 .product-copy .actions {
   margin-top: auto;
+}
+
+.product-card:has(.product-demo) .product-copy {
+  margin-top: var(--mb-space-3);
 }
 
 .process.band-taupe.field-rich,
@@ -1413,7 +1434,8 @@ h3 {
   backdrop-filter: blur(var(--mb-glass-blur));
 }
 
-.hero-split-media img {
+.hero-split-media img,
+.hero-split-media video {
   display: block;
   width: 100%;
   height: auto;
@@ -1438,7 +1460,6 @@ h3 {
   .hero-stage h1 { font-size: var(--mb-step-5); }
   .hero-copy { max-width: 50%; }
   .hero-color { width: 46%; }
-  .hero-glass { width: 30%; right: 8%; }
   .what-we-do .tile-primary h3 { font-size: var(--mb-step-4); }
 }
 
@@ -1480,8 +1501,7 @@ h3 {
     height: calc(var(--melon-size, 160px) + var(--mb-space-6) + 8px);
   }
 
-  .hero-color-back,
-  .hero-glass {
+  .hero-color-back {
     display: none;
   }
 
@@ -1527,6 +1547,10 @@ h3 {
     margin: -32px var(--mb-space-3) var(--mb-space-3);
   }
 
+  .product-card:has(.product-demo) .product-copy {
+    margin-top: var(--mb-space-3);
+  }
+
   .product-grid {
     grid-template-columns: 1fr;
   }
@@ -1534,8 +1558,7 @@ h3 {
 
 @media (prefers-reduced-transparency: reduce) {
   .product-copy,
-  .hero-split-media,
-  .hero-glass {
+  .hero-split-media {
     background: var(--mb-white);
     backdrop-filter: none;
   }

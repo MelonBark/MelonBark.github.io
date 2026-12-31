@@ -313,6 +313,25 @@
     window.addEventListener("resize", onSnapScroll);
   }
 
+  document.querySelectorAll(".product-demo").forEach(function (demo) {
+    var video = demo.querySelector("video");
+    var button = demo.querySelector(".product-demo-play");
+    if (!video || !button) return;
+    video.muted = true;
+    if (reduce) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        video.play();
+        button.hidden = true;
+      });
+    } else {
+      var playAttempt = video.play();
+      if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
+    }
+  });
+
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistrations().then(function (regs) {
       regs.forEach(function (reg) {

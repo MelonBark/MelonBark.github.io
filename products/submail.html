@@ -28,8 +28,8 @@
       });
     }
   </script>
-  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231o">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261231o">
+  <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231q">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261231q">
   <script type="application/ld+json">{
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -61,6 +61,7 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="/consulting.html">Consulting</a>
+        <a href="/products/submail.html" aria-current="page">SubMail</a>
         <a href="/products/truth-toggle.html">Truth Toggle</a>
         <a href="/index.html#products">Products</a>
         <a href="/web-design/galena-ohio.html">Web design</a>
@@ -82,7 +83,14 @@
           <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/submail/fdfjclenceddnafobbbojbigeedbbhfk" rel="noopener" target="_blank">Add to Edge <svg class="ext-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 2.4h6.4v6.4M9.6 2.4 2.4 9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">, Microsoft Edge Add-ons</span></a>
         </div>
         </div>
-        <figure class="hero-split-media"><img src="/assets/products/submail.webp" width="1280" height="800" alt="SubMail context menu inserting an email sub-address on a signup form"></figure>
+        <figure class="hero-split-media product-demo">
+          <video autoplay muted loop playsinline poster="/assets/products/submail-demo-poster.png" width="860" height="720" aria-describedby="submail-demo-page">
+            <source src="/assets/products/submail-demo.webm" type="video/webm">
+            <source src="/assets/products/submail-demo.mp4" type="video/mp4">
+          </video>
+          <button class="btn btn-primary product-demo-play" type="button" hidden>Play demo</button>
+          <p class="visually-hidden" id="submail-demo-page">On a demo sign-up form for example-shop.test, the email field is filled with name@example.com. SubMail then changes it to the site sub-address name+example-shop.test@example.com, and the added +example-shop.test part is underlined.</p>
+        </figure>
       </div>
     </section>
     <section class="section band">
@@ -114,6 +122,6 @@
       <p class="muted">© 2026 Melon Bark, LLC.</p>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261231o" defer></script>
+  <script src="/assets/js/site.js?v=20261231q" defer></script>
 </body>
 </html>
