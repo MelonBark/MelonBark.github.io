@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build sitemap.xml from public HTML pages and their git last-modified dates."""
+"""Build sitemap.xml from the nine indexable canonical pages."""
 from __future__ import annotations
 
 import argparse
@@ -11,10 +11,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITEMAP = ROOT / "sitemap.xml"
 SKIP_DIRS = {".git", ".playwright-mcp", "_framework", "_content", "docs", "scripts"}
+EXPECTED_URLS = [
+    "https://melonbark.com/",
+    "https://melonbark.com/consulting",
+    "https://melonbark.com/contact",
+    "https://melonbark.com/cookie-policy/cookies",
+    "https://melonbark.com/privacy-policy/privacy.html",
+    "https://melonbark.com/products/submail",
+    "https://melonbark.com/products/truth-toggle",
+    "https://melonbark.com/terms-of-use/terms",
+    "https://melonbark.com/web-design/galena-ohio",
+]
 ROBOTS_RE = re.compile(r"<meta\s+[^>]*name=[\"']robots[\"'][^>]*>", re.I)
 CANONICAL_RE = re.compile(r"<link\s+[^>]*rel=[\"']canonical[\"'][^>]*>", re.I)
+REFRESH_RE = re.compile(r"<meta\s+[^>]*http-equiv=[\"']refresh[\"'][^>]*>", re.I)
 HREF_RE = re.compile(r"""href=["']([^"']+)["']""", re.I)
 CONTENT_RE = re.compile(r"""content=["']([^"']+)["']""", re.I)
+LOC_RE = re.compile(r"<loc>(.*?)</loc>")
 
 
 def robots_tag(html: str) -> str | None:
@@ -30,16 +43,16 @@ def canonical_url(html: str) -> str | None:
     return href.group(1) if href else None
 
 
-def is_staging_noindex(tag: str) -> bool:
-    return "data-staging" in tag.lower()
-
-
 def is_noindex(tag: str | None) -> bool:
     if not tag:
         return False
     content = CONTENT_RE.search(tag)
     value = content.group(1).lower() if content else tag.lower()
     return "noindex" in value
+
+
+def is_redirect(html: str) -> bool:
+    return REFRESH_RE.search(html) is not None
 
 
 def lastmod_for(path: Path) -> str:
@@ -57,23 +70,76 @@ def lastmod_for(path: Path) -> str:
     return date
 
 
-def public_pages() -> list[tuple[str, str]]:
-    pages: list[tuple[str, str]] = []
+def html_pages() -> list[tuple[Path, str]]:
+    pages: list[tuple[Path, str]] = []
     for path in sorted(ROOT.rglob("*.html")):
         if any(part in SKIP_DIRS for part in path.parts):
             continue
-        html = path.read_text(encoding="utf-8")
+        pages.append((path, path.read_text(encoding="utf-8")))
+    return pages
+
+
+def page_for_url(url: str) -> tuple[Path, str] | None:
+    matches = []
+    for path, html in html_pages():
+        if canonical_url(html) == url and not is_redirect(html):
+            matches.append((path, html))
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
+def public_pages() -> list[tuple[str, str]]:
+    pages: list[tuple[str, str]] = []
+    seen: dict[str, str] = {}
+    for path, html in html_pages():
         tag = robots_tag(html)
-        if is_noindex(tag) and not (tag and is_staging_noindex(tag)):
+        if is_noindex(tag) or is_redirect(html):
             continue
         url = canonical_url(html)
         if not url or not url.startswith("https://melonbark.com/"):
             continue
         if "space-stream" in url or "space stream" in html.lower():
             continue
+        rel = path.relative_to(ROOT).as_posix()
+        if url in seen:
+            raise SystemExit(f"duplicate sitemap URL {url} from {seen[url]} and {rel}")
+        seen[url] = rel
         pages.append((url, lastmod_for(path)))
     pages.sort(key=lambda item: (item[0] != "https://melonbark.com/", item[0]))
+    urls = [url for url, _ in pages]
+    if urls != EXPECTED_URLS:
+        raise SystemExit(
+            "sitemap URLs must be exactly the nine canonical pages:\n"
+            + "\n".join(f"  expected {url}" for url in EXPECTED_URLS)
+            + "\n"
+            + "\n".join(f"  got {url}" for url in urls)
+        )
     return pages
+
+
+def sitemap_problems(text: str) -> list[str]:
+    problems: list[str] = []
+    locs = LOC_RE.findall(text)
+    if len(locs) != len(set(locs)):
+        dupes = sorted({loc for loc in locs if locs.count(loc) > 1})
+        problems.append("duplicate sitemap URLs: " + ", ".join(dupes))
+    if locs != EXPECTED_URLS:
+        problems.append("sitemap.xml must list exactly the nine canonical URLs")
+    for loc in locs:
+        found = page_for_url(loc)
+        if found is None:
+            problems.append(f"{loc} is not a unique indexable page")
+            continue
+        path, html = found
+        rel = path.relative_to(ROOT).as_posix()
+        if is_noindex(robots_tag(html)):
+            problems.append(f"{loc} is noindex ({rel})")
+        if is_redirect(html):
+            problems.append(f"{loc} is a redirect stub ({rel})")
+        if loc.endswith(".html") and loc != "https://melonbark.com/privacy-policy/privacy.html":
+            problems.append(f"{loc} is an .html duplicate")
+    return problems
 
 
 def render(pages: list[tuple[str, str]]) -> str:
@@ -90,13 +156,23 @@ def render(pages: list[tuple[str, str]]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="Fail if sitemap.xml does not match the generated output.")
+    parser.add_argument("--check", action="store_true", help="Fail if sitemap.xml is stale, duplicated, or lists a noindex or redirect page.")
     args = parser.parse_args()
     rendered = render(public_pages())
+    generated_problems = sitemap_problems(rendered)
+    if generated_problems:
+        print("generated sitemap failed validation:")
+        for problem in generated_problems:
+            print(f"  {problem}")
+        return 1
     if args.check:
         current = SITEMAP.read_text(encoding="utf-8") if SITEMAP.exists() else ""
+        problems = sitemap_problems(current)
         if current != rendered:
-            print("sitemap.xml is out of date. Run python3 scripts/build_sitemap.py")
+            problems.append("sitemap.xml is out of date. Run python3 scripts/build_sitemap.py")
+        if problems:
+            for problem in problems:
+                print(problem)
             return 1
         print("sitemap.xml matches scripts/build_sitemap.py")
         return 0
