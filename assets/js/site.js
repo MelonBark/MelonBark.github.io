@@ -117,7 +117,13 @@
     if (!blinds.length || reduce) return;
     blinds.forEach(function (blind, index) {
       var progress = blindProgress(blind, index);
+      var fade = 0;
+      if (progress > 0.4) {
+        var t = (progress - 0.4) / 0.6;
+        fade = t * t * (3 - 2 * t);
+      }
       blind.style.setProperty("--blind-angle", (-100 * (1 - progress)).toFixed(2) + "deg");
+      blind.style.setProperty("--blind-copy", fade.toFixed(3));
     });
   }
 
@@ -194,8 +200,19 @@
     }
     var dropEl2 = processSteps[1].querySelector(".step-drop");
     var dropEl3 = processSteps[2].querySelector(".step-drop");
-    drop2 = Math.abs(dropEl2.getBoundingClientRect().top - processSteps[1].getBoundingClientRect().top) < 2.5 ? 1 : 0;
-    drop3 = Math.abs(dropEl3.getBoundingClientRect().top - processSteps[2].getBoundingClientRect().top) < 2.5 ? 1 : 0;
+    var drop2Top = dropEl2.getBoundingClientRect().top;
+    var drop3Top = dropEl3.getBoundingClientRect().top;
+    var step1Top = processSteps[0].getBoundingClientRect().top;
+    var step2Top = processSteps[1].getBoundingClientRect().top;
+    var step3Top = processSteps[2].getBoundingClientRect().top;
+    var drop2Started = drop2Top - step1Top > 1.5;
+    var drop3Started = drop3Top - step2Top > 1.5;
+    processSteps[1].classList.toggle("is-waiting", !drop2Started);
+    processSteps[2].classList.toggle("is-waiting", !drop3Started);
+    processSteps[1].classList.toggle("is-falling", drop2Started && Math.abs(drop2Top - step2Top) >= 2.5);
+    processSteps[2].classList.toggle("is-falling", drop3Started && Math.abs(drop3Top - step3Top) >= 2.5);
+    drop2 = Math.abs(drop2Top - step2Top) < 2.5 ? 1 : 0;
+    drop3 = Math.abs(drop3Top - step3Top) < 2.5 ? 1 : 0;
     var sectionTop = process.getBoundingClientRect().top;
     if (sectionTop < window.innerHeight * 0.92) {
       if (!step1Open) {

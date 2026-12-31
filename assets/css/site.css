@@ -475,9 +475,9 @@ p {
   display: block;
 }
 
-.process .steps li:nth-child(1) { z-index: 3; }
-.process .steps li:nth-child(2) { z-index: 2; }
-.process .steps li:nth-child(3) { z-index: 1; }
+.process .steps li { z-index: 1; }
+.process .steps li.is-falling { z-index: 2; }
+.process .steps li::after { z-index: 0; }
 
 .process .steps li::before {
   content: none;
@@ -878,6 +878,15 @@ textarea {
     backface-visibility: visible;
   }
 
+  .js-motion .what-we-do .blind .card > * {
+    opacity: var(--blind-copy, 0);
+  }
+
+  .js-motion .process .steps li.is-waiting {
+    opacity: 0;
+    visibility: hidden;
+  }
+
   .js-motion .what-we-do .blind .card.is-snapping {
     animation: blind-snap 250ms var(--mb-ease) both;
     animation-timeline: auto;
@@ -948,6 +957,15 @@ textarea {
   .what-we-do .card {
     transform: none;
     opacity: 1;
+  }
+
+  .what-we-do .card > * {
+    opacity: 1;
+  }
+
+  .process .steps li.is-waiting {
+    opacity: 1;
+    visibility: visible;
   }
 
   .process .step-drop,
