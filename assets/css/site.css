@@ -471,6 +471,134 @@ p {
   z-index: 1;
 }
 
+.process .steps li {
+  display: block;
+}
+
+.process .steps li:nth-child(1) { z-index: 3; }
+.process .steps li:nth-child(2) { z-index: 2; }
+.process .steps li:nth-child(3) { z-index: 1; }
+
+.process .steps li::before {
+  content: none;
+  display: none;
+}
+
+.step-drop {
+  display: block;
+}
+
+.step-land {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: var(--mb-space-3);
+}
+
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--mb-radius-card);
+  background: var(--mb-primary);
+  color: var(--mb-black);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes step-drop-2 {
+  from { transform: translateY(calc(-1 * var(--drop-2-dist, 98px))); }
+  to { transform: translateY(0); }
+}
+
+@keyframes step-drop-3 {
+  from { transform: translateY(calc(-1 * var(--drop-3-dist, 98px))); }
+  to { transform: translateY(0); }
+}
+
+@keyframes step-line-reveal {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes step-bounce {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(8px); }
+  70% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes step-squash {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.06, 0.9); }
+  70% { transform: scale(0.98, 1.04); }
+  100% { transform: scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion .process .steps li:nth-child(1)::after,
+  .js-motion .process .steps li:nth-child(2)::after {
+    transform-origin: top center;
+  }
+
+  @supports (animation-timeline: view()) {
+    .js-motion .process {
+      view-timeline-name: --process-steps;
+      view-timeline-axis: block;
+    }
+
+    .js-motion .process .steps li:nth-child(2) .step-drop {
+      animation: step-drop-2 linear both;
+      animation-timeline: --process-steps;
+      animation-range: entry 50% entry 70%;
+    }
+
+    .js-motion .process .steps li:nth-child(3) .step-drop {
+      animation: step-drop-3 linear both;
+      animation-timeline: --process-steps;
+      animation-range: entry 76% entry 96%;
+    }
+
+    .js-motion .process .steps li:nth-child(1)::after {
+      animation: step-line-reveal linear both;
+      animation-timeline: --process-steps;
+      animation-range: entry 50% entry 70%;
+    }
+
+    .js-motion .process .steps li:nth-child(2)::after {
+      animation: step-line-reveal linear both;
+      animation-timeline: --process-steps;
+      animation-range: entry 76% entry 96%;
+    }
+  }
+
+  .js-motion .process.steps-fallback .steps li:nth-child(2) .step-drop {
+    transform: translateY(calc((1 - var(--drop-2, 0)) * -1 * var(--drop-2-dist, 98px)));
+  }
+
+  .js-motion .process.steps-fallback .steps li:nth-child(3) .step-drop {
+    transform: translateY(calc((1 - var(--drop-3, 0)) * -1 * var(--drop-3-dist, 98px)));
+  }
+
+  .js-motion .process.steps-fallback .steps li:nth-child(1)::after {
+    transform: scaleY(var(--line-2, 0));
+  }
+
+  .js-motion .process.steps-fallback .steps li:nth-child(2)::after {
+    transform: scaleY(var(--line-3, 0));
+  }
+
+  .process .step-land.is-bouncing {
+    animation: step-bounce 460ms var(--mb-ease) both;
+  }
+
+  .process .step-land.is-bouncing .step-num {
+    animation: step-squash 460ms var(--mb-ease) both;
+  }
+}
+
 .callout {
   background: var(--mb-glass-bg);
   border: 1px solid var(--mb-glass-border);
@@ -806,6 +934,14 @@ textarea {
   .what-we-do .card {
     transform: none;
     opacity: 1;
+  }
+
+  .process .step-drop,
+  .process .step-land,
+  .process .step-num,
+  .process .steps li::after {
+    transform: none;
+    animation: none;
   }
 }
 

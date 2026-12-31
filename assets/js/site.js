@@ -114,6 +114,91 @@
     window.requestAnimationFrame(applyBlinds);
   }
 
+  var process = document.querySelector(".process");
+  var processSteps = process ? process.querySelectorAll(".steps li") : [];
+  var stepTicking = false;
+  var step2Landed = false;
+  var step3Landed = false;
+
+  function measureDrops() {
+    if (processSteps.length < 3) return;
+    var first = processSteps[0].getBoundingClientRect();
+    var second = processSteps[1].getBoundingClientRect();
+    var third = processSteps[2].getBoundingClientRect();
+    process.style.setProperty("--drop-2-dist", Math.max(0, second.top - first.top).toFixed(1) + "px");
+    process.style.setProperty("--drop-3-dist", Math.max(0, third.top - second.top).toFixed(1) + "px");
+  }
+
+  function sectionProgress() {
+    var box = process.getBoundingClientRect();
+    var vh = window.innerHeight;
+    return Math.min(1, Math.max(0, (vh - box.top) / Math.max(1, box.height)));
+  }
+
+  function setBounce(step, landedFlagName) {
+    var land = step.querySelector(".step-land");
+    land.classList.remove("is-bouncing");
+    void land.offsetWidth;
+    land.classList.add("is-bouncing");
+    land.addEventListener("animationend", function () {
+      land.classList.remove("is-bouncing");
+    }, { once: true });
+  }
+
+  function applySteps() {
+    stepTicking = false;
+    if (!process || processSteps.length < 3 || reduce) return;
+    measureDrops();
+    var progress = sectionProgress();
+    var drop2 = Math.min(1, Math.max(0, (progress - 0.50) / 0.20));
+    var drop3 = 0;
+    if (step2Landed || drop2 >= 1) {
+      drop3 = Math.min(1, Math.max(0, (progress - 0.76) / 0.20));
+    }
+    if (!supportsView) {
+      process.style.setProperty("--drop-2", drop2.toFixed(3));
+      process.style.setProperty("--drop-3", drop3.toFixed(3));
+      process.style.setProperty("--line-2", drop2.toFixed(3));
+      process.style.setProperty("--line-3", drop3.toFixed(3));
+    }
+    var dropEl2 = processSteps[1].querySelector(".step-drop");
+    var dropEl3 = processSteps[2].querySelector(".step-drop");
+    drop2 = Math.abs(dropEl2.getBoundingClientRect().top - processSteps[1].getBoundingClientRect().top) < 2.5 ? 1 : 0;
+    drop3 = Math.abs(dropEl3.getBoundingClientRect().top - processSteps[2].getBoundingClientRect().top) < 2.5 ? 1 : 0;
+    if (drop2 >= 0.995) {
+      if (!step2Landed) {
+        step2Landed = true;
+        setBounce(processSteps[1]);
+      }
+    } else if (drop2 < 0.9) {
+      step2Landed = false;
+      processSteps[1].querySelector(".step-land").classList.remove("is-bouncing");
+    }
+    if (drop3 >= 0.995) {
+      if (!step3Landed) {
+        step3Landed = true;
+        setBounce(processSteps[2]);
+      }
+    } else if (drop3 < 0.9) {
+      step3Landed = false;
+      processSteps[2].querySelector(".step-land").classList.remove("is-bouncing");
+    }
+  }
+
+  function onStepScroll() {
+    if (stepTicking) return;
+    stepTicking = true;
+    window.requestAnimationFrame(applySteps);
+  }
+
+  if (process && processSteps.length === 3 && !reduce && document.documentElement.classList.contains("js-motion")) {
+    if (!supportsView) process.classList.add("steps-fallback");
+    measureDrops();
+    applySteps();
+    window.addEventListener("scroll", onStepScroll, { passive: true });
+    window.addEventListener("resize", onStepScroll);
+  }
+
   if (blinds.length && whatWeDo && !reduce && document.documentElement.classList.contains("js-motion") && !supportsView) {
     whatWeDo.classList.add("blind-fallback");
     applyBlinds();
