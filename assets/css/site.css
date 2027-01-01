@@ -42,6 +42,10 @@ html {
   scroll-padding-top: calc(var(--mb-header) + 16px);
 }
 
+:root {
+  --melon-size: 220px;
+}
+
 html,
 body {
   margin: 0;
@@ -1490,7 +1494,10 @@ h3 {
 }
 
 @media (max-width: 800px) {
-  :root { --mb-header: 64px; }
+  :root {
+    --mb-header: 64px;
+    --melon-size: max(96px, 42vw);
+  }
 
   .brand .logo-lockup {
     width: 180px;
