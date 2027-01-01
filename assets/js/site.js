@@ -75,13 +75,13 @@
     var from = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--drop-from")) || -480;
     function easeIn(t) { return t * t; }
     function easeOut(t) { return 1 - (1 - t) * (1 - t); }
-    if (progress < 0.46) return from * (1 - easeIn(progress / 0.46));
-    if (progress < 0.60) return -56 * easeOut((progress - 0.46) / 0.14);
-    if (progress < 0.74) return -56 * (1 - easeIn((progress - 0.60) / 0.14));
-    if (progress < 0.84) return -24 * easeOut((progress - 0.74) / 0.10);
-    if (progress < 0.93) return -24 * (1 - easeIn((progress - 0.84) / 0.09));
-    if (progress < 0.98) return -8 * easeOut((progress - 0.93) / 0.05);
-    return -8 * (1 - easeIn((progress - 0.98) / 0.02));
+    if (progress < 0.52) return from * (1 - easeIn(progress / 0.52));
+    if (progress < 0.64) return -56 * easeOut((progress - 0.52) / 0.12);
+    if (progress < 0.76) return -56 * (1 - easeIn((progress - 0.64) / 0.12));
+    if (progress < 0.86) return -24 * easeOut((progress - 0.76) / 0.10);
+    if (progress < 0.94) return -24 * (1 - easeIn((progress - 0.86) / 0.08));
+    if (progress < 0.98) return -8 * easeOut((progress - 0.94) / 0.04);
+    return -8 * (1 - Math.min(1, (progress - 0.98) / 0.02));
   }
 
   function startMelonDrop() {
@@ -91,14 +91,13 @@
     }
     parkMelonDrop();
     document.body.classList.add("melon-dropping");
-    var started = performance.now();
-    var duration = 1450;
-    function frame(now) {
+    var duration = 1550;
+    function frame(now, started) {
       var progress = Math.min(1, (now - started) / duration);
       var y = dropOffset(progress);
       melonDrop.style.transform = "translate(25%, calc(-50% + " + y.toFixed(2) + "px))";
       if (progress < 1) {
-        window.requestAnimationFrame(frame);
+        window.requestAnimationFrame(function (next) { frame(next, started); });
         return;
       }
       melonDrop.style.transform = "";
@@ -106,7 +105,12 @@
       finishMelonDrop();
     }
     document.documentElement.classList.remove("melon-drop-pending");
-    window.requestAnimationFrame(frame);
+    melonDrop.style.transform = "translate(25%, calc(-50% + " + dropOffset(0).toFixed(2) + "px))";
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function (started) {
+        frame(started, started);
+      });
+    });
   }
 
   if (melon) {
