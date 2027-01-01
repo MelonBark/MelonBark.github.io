@@ -194,19 +194,69 @@ a:hover {
   max-width: min(46ch, calc(100% - (var(--melon-size, 220px) * 0.75) - 16px));
 }
 
-.hero-melon {
+.hero-melon-drop {
   position: absolute;
   top: 50%;
   right: 0;
   z-index: 0;
-  display: block;
   width: var(--melon-size, 220px);
   height: var(--melon-size, 220px);
-  max-width: none;
   pointer-events: none;
   transform: translate(25%, -50%);
+  transform-origin: center bottom;
+}
+
+.hero-melon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
   transform-origin: center center;
   will-change: transform, opacity;
+}
+
+html.melon-drop-pending .hero-melon-drop {
+  transform: translate(25%, calc(-50% + var(--drop-from, -120vh)));
+}
+
+.home.melon-dropping .hero-home {
+  overflow: visible;
+}
+
+.home.melon-dropping .hero-melon-drop {
+  z-index: 20;
+  animation: melon-drop 1.45s linear both;
+}
+
+@keyframes melon-drop {
+  0% {
+    transform: translate(25%, calc(-50% + var(--drop-from, -120vh)));
+    animation-timing-function: cubic-bezier(0.45, 0.02, 0.9, 0.35);
+  }
+  46% {
+    transform: translate(25%, -50%) scale(1.035, 0.965);
+    animation-timing-function: cubic-bezier(0.15, 0.7, 0.3, 1);
+  }
+  60% {
+    transform: translate(25%, calc(-50% - 52px)) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4);
+  }
+  74% {
+    transform: translate(25%, -50%) scale(1.02, 0.98);
+    animation-timing-function: cubic-bezier(0.15, 0.7, 0.3, 1);
+  }
+  84% {
+    transform: translate(25%, calc(-50% - 22px)) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4);
+  }
+  93% {
+    transform: translate(25%, -50%) scale(1.01, 0.99);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  100% {
+    transform: translate(25%, -50%) scale(1, 1);
+  }
 }
 
 .nav {
@@ -810,7 +860,7 @@ textarea {
     max-width: calc(100% - (var(--melon-size, 160px) * 0.78) - 12px);
   }
 
-  .hero-melon {
+  .hero-melon-drop {
     top: calc(var(--mb-space-7) + (var(--melon-size, 160px) / 2));
   }
 
@@ -954,20 +1004,20 @@ textarea {
 }
 
 .home.roll-fallback .hero-melon {
-  transform: translate(calc(25% + var(--roll-x, 0px)), -50%) rotate(var(--roll-deg, 0deg));
+  transform: translate(var(--roll-x, 0px), 0) rotate(var(--roll-deg, 0deg));
   opacity: var(--roll-opacity, 1);
 }
 
 @keyframes roll-melon {
   0% {
-    transform: translate(25%, -50%) rotate(0deg);
+    transform: translate(0, 0) rotate(0deg);
     opacity: 1;
   }
   78% {
     opacity: 1;
   }
   100% {
-    transform: translate(calc(25% + var(--roll-distance, 42vw)), -50%) rotate(var(--roll-turn, 540deg));
+    transform: translate(var(--roll-distance, 42vw), 0) rotate(var(--roll-turn, 540deg));
     opacity: 0;
   }
 }
@@ -981,8 +1031,15 @@ textarea {
     scroll-behavior: auto !important;
   }
 
-  .hero-melon {
+  .hero-melon-drop,
+  html.melon-drop-pending .hero-melon-drop,
+  .home.melon-dropping .hero-melon-drop {
     transform: translate(25%, -50%);
+    animation: none;
+  }
+
+  .hero-melon {
+    transform: none;
     opacity: 1;
   }
 
@@ -1157,7 +1214,7 @@ h3 {
   max-width: 600px;
 }
 
-.hero-melon {
+.hero-melon-drop {
   z-index: 2;
 }
 
@@ -1491,7 +1548,7 @@ h3 {
 
   h2 { font-size: var(--mb-step-3); }
 
-  .hero-melon {
+  .hero-melon-drop {
     top: calc(var(--mb-space-6) + (var(--melon-size, 160px) / 2));
   }
 
