@@ -226,37 +226,6 @@ html.melon-drop-pending .hero-melon-drop {
 
 .home.melon-dropping .hero-melon-drop {
   z-index: 20;
-  animation: melon-drop 1.45s linear both;
-}
-
-@keyframes melon-drop {
-  0% {
-    transform: translate(25%, calc(-50% + var(--drop-from, -120vh)));
-    animation-timing-function: cubic-bezier(0.45, 0.02, 0.9, 0.35);
-  }
-  46% {
-    transform: translate(25%, -50%) scale(1.035, 0.965);
-    animation-timing-function: cubic-bezier(0.15, 0.7, 0.3, 1);
-  }
-  60% {
-    transform: translate(25%, calc(-50% - 52px)) scale(1, 1);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4);
-  }
-  74% {
-    transform: translate(25%, -50%) scale(1.02, 0.98);
-    animation-timing-function: cubic-bezier(0.15, 0.7, 0.3, 1);
-  }
-  84% {
-    transform: translate(25%, calc(-50% - 22px)) scale(1, 1);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4);
-  }
-  93% {
-    transform: translate(25%, -50%) scale(1.01, 0.99);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-  100% {
-    transform: translate(25%, -50%) scale(1, 1);
-  }
 }
 
 .nav {
@@ -1538,6 +1507,10 @@ h3 {
     font-size: var(--mb-step-3);
     letter-spacing: 0.04em;
     max-width: none;
+  }
+
+  .hero-home .hero-stage h1 {
+    max-width: calc(100% - (var(--melon-size, 160px) * 0.78) - 12px);
   }
 
   .lede,

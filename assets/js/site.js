@@ -71,24 +71,42 @@
     measureRoll();
   }
 
+  function dropOffset(progress) {
+    var from = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--drop-from")) || -480;
+    function easeIn(t) { return t * t; }
+    function easeOut(t) { return 1 - (1 - t) * (1 - t); }
+    if (progress < 0.46) return from * (1 - easeIn(progress / 0.46));
+    if (progress < 0.60) return -56 * easeOut((progress - 0.46) / 0.14);
+    if (progress < 0.74) return -56 * (1 - easeIn((progress - 0.60) / 0.14));
+    if (progress < 0.84) return -24 * easeOut((progress - 0.74) / 0.10);
+    if (progress < 0.93) return -24 * (1 - easeIn((progress - 0.84) / 0.09));
+    if (progress < 0.98) return -8 * easeOut((progress - 0.93) / 0.05);
+    return -8 * (1 - easeIn((progress - 0.98) / 0.02));
+  }
+
   function startMelonDrop() {
     if (!melonDrop || reduce || !document.documentElement.classList.contains("js-motion")) {
       finishMelonDrop();
       return;
     }
     parkMelonDrop();
-    document.documentElement.classList.remove("melon-drop-pending");
     document.body.classList.add("melon-dropping");
-    var done = false;
-    function settle() {
-      if (done) return;
-      done = true;
+    var started = performance.now();
+    var duration = 1450;
+    function frame(now) {
+      var progress = Math.min(1, (now - started) / duration);
+      var y = dropOffset(progress);
+      melonDrop.style.transform = "translate(25%, calc(-50% + " + y.toFixed(2) + "px))";
+      if (progress < 1) {
+        window.requestAnimationFrame(frame);
+        return;
+      }
+      melonDrop.style.transform = "";
+      document.body.dataset.melonDropDone = "1";
       finishMelonDrop();
     }
-    melonDrop.addEventListener("animationend", function (event) {
-      if (event.target === melonDrop && event.animationName === "melon-drop") settle();
-    });
-    window.setTimeout(settle, 1700);
+    document.documentElement.classList.remove("melon-drop-pending");
+    window.requestAnimationFrame(frame);
   }
 
   if (melon) {
