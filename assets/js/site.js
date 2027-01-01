@@ -10,6 +10,7 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var melon = document.querySelector(".hero-melon");
+  var melonDrop = document.querySelector(".hero-melon-drop");
   var copy = document.querySelector(".hero-copy");
   var supportsScroll = CSS.supports("animation-timeline: scroll()");
   var rollDistance = 0;
@@ -26,9 +27,8 @@
 
   function measureRoll() {
     if (!melon) return;
-    var box = melon.getBoundingClientRect();
-    var radius = Math.max(12, box.height / 2);
-    var visible = box.width * 0.75;
+    var radius = Math.max(12, melon.offsetHeight / 2);
+    var visible = melon.offsetWidth * 0.75;
     rollDistance = visible + 24;
     rollTurn = (rollDistance / (2 * Math.PI * radius)) * 360;
     document.documentElement.style.setProperty("--roll-distance", rollDistance.toFixed(1) + "px");
@@ -51,9 +51,60 @@
     window.requestAnimationFrame(applyRoll);
   }
 
+  function restDropTop() {
+    if (!melonDrop) return 0;
+    var parent = melonDrop.offsetParent || document.body;
+    return parent.getBoundingClientRect().top + melonDrop.offsetTop - melonDrop.offsetHeight / 2;
+  }
+
+  function parkMelonDrop() {
+    if (!melonDrop || reduce) return;
+    var from = -(restDropTop() + melonDrop.offsetHeight + 28);
+    document.documentElement.style.setProperty("--drop-from", from.toFixed(1) + "px");
+    document.documentElement.classList.add("melon-drop-pending");
+  }
+
+  function finishMelonDrop() {
+    document.documentElement.classList.remove("melon-drop-pending");
+    document.body.classList.remove("melon-dropping");
+    sizeMelon();
+    measureRoll();
+  }
+
+  function startMelonDrop() {
+    if (!melonDrop || reduce || !document.documentElement.classList.contains("js-motion")) {
+      finishMelonDrop();
+      return;
+    }
+    parkMelonDrop();
+    document.documentElement.classList.remove("melon-drop-pending");
+    document.body.classList.add("melon-dropping");
+    var done = false;
+    function settle() {
+      if (done) return;
+      done = true;
+      finishMelonDrop();
+    }
+    melonDrop.addEventListener("animationend", function (event) {
+      if (event.target === melonDrop && event.animationName === "melon-drop") settle();
+    });
+    window.setTimeout(settle, 1700);
+  }
+
   if (melon) {
     sizeMelon();
     measureRoll();
+    if (!reduce && document.documentElement.classList.contains("js-motion")) {
+      parkMelonDrop();
+      var dropScheduled = false;
+      function scheduleDrop() {
+        if (dropScheduled) return;
+        dropScheduled = true;
+        window.setTimeout(startMelonDrop, 150);
+      }
+      if (document.readyState === "complete") scheduleDrop();
+      else window.addEventListener("load", scheduleDrop);
+    }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
         sizeMelon();

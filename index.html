@@ -32,10 +32,11 @@
     }
   </script>
   <link rel="stylesheet" href="/assets/css/melonbark-tokens.css?v=20261231q">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20270101a">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20270101b">
   <script>
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("js-motion");
+      document.documentElement.classList.add("melon-drop-pending");
     }
   </script>
   <script type="application/ld+json">{
@@ -116,7 +117,9 @@
           </div>
         </div>
       </div>
-      <img class="hero-melon" src="/assets/melon-circle.svg" alt="" width="320" height="320">
+      <div class="hero-melon-drop">
+        <img class="hero-melon" src="/assets/melon-circle.svg" alt="" width="320" height="320">
+      </div>
     </section>
     <section class="section band-primary field-rich what-we-do">
       <div class="wrap">
@@ -244,6 +247,6 @@
       <p class="muted">© 2026 Melon Bark, LLC.</p>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261231q" defer></script>
+  <script src="/assets/js/site.js?v=20270101b" defer></script>
 </body>
 </html>
