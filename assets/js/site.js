@@ -17,12 +17,17 @@
   var rollTurn = 0;
   var ticking = false;
 
+  var melonSizedWidth = 0;
+
   function sizeMelon() {
     if (!melon || !copy) return;
+    var viewport = document.documentElement.clientWidth;
+    if (melonSizedWidth === viewport) return;
     var copyHeight = copy.getBoundingClientRect().height;
-    var maxSize = window.innerWidth <= 800 ? window.innerWidth * 0.42 : copyHeight;
+    var maxSize = viewport <= 800 ? viewport * 0.42 : copyHeight;
     var size = Math.max(96, Math.min(copyHeight, maxSize));
     document.documentElement.style.setProperty("--melon-size", size.toFixed(1) + "px");
+    melonSizedWidth = viewport;
   }
 
   function measureRoll() {
@@ -67,7 +72,6 @@
   function finishMelonDrop() {
     document.documentElement.classList.remove("melon-drop-pending");
     document.body.classList.remove("melon-dropping");
-    sizeMelon();
     measureRoll();
   }
 
@@ -129,7 +133,6 @@
     }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
-        sizeMelon();
         measureRoll();
       });
     }
@@ -151,7 +154,6 @@
       }
     } else if ("IntersectionObserver" in window) {
       var measureObserver = new IntersectionObserver(function () {
-        sizeMelon();
         measureRoll();
       });
       measureObserver.observe(melon);
