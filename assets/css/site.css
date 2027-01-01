@@ -1510,7 +1510,7 @@ h3 {
   }
 
   .hero-home .hero-stage h1 {
-    max-width: calc(100% - (var(--melon-size, 160px) * 0.78) - 12px);
+    max-width: calc(100% - (max(96px, 42vw) * 0.78) - 12px);
   }
 
   .lede,
